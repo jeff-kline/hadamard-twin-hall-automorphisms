@@ -1,0 +1,517 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=.88in,top=.85in,bottom=.8in,headheight=14pt,headsep=15pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\input{glyphtounicode}\pdfgentounicode=1
+\definecolor{ink}{HTML}{184965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Automorphism groups of twin prime power and Hall sextic residue Hadamard matrices},pdfauthor={Jeffery Kline}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Twin prime powers and Hall sextic residues}
+\fancyhead[R]{\small\color{ink}Version 0.1.0}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\GL}{\operatorname{GL}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\sub}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=9000\widowpenalty=9000\displaywidowpenalty=9000
+
+\title{\vspace{-2.15em}\bfseries Automorphism groups of twin prime power\\and Hall sextic residue Hadamard matrices}
+\author{Jeffery Kline}
+\date{December 12, 2026\\[3pt]\small Version 0.1.0}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+We determine the full signed automorphism groups of the Hadamard matrices built from twin prime powers and Hall sextic residues, and the automorphism groups of their designs. The twin formula conjectured by \'O Cath\'ain and Stafford holds except at order $16$, where the group is larger. Our results answer Problems~39 and~41 of \'O Cath\'ain.
+
+We give a comparison test for any two Hadamard difference sets in a group of prime order $p$. Their bordered matrices are signed equivalent exactly when a scaling and a translation carry one set to the other. After centering the sets modulo $p$, the same $p-1$ scalings test equivalence and identify all multipliers. For primes greater than $11$, the multipliers determine both full groups outside the Paley and binary Singer classes. On $127$ points the test distinguishes all six classes, including three with identical group orders.
+
+We answer \'O Cath\'ain's closing question about the Singer, Paley, twin and Hall families. Passing to designs or bordered matrices introduces no new coincidences. We also determine when a nonabelian group can develop a nonexceptional twin design and distinguish the metacyclic examples of Davis, Polhill, Smith and Swartz from the classical designs.
+\end{abstract}
+
+\section{Introduction}
+We determine all symmetries of the twin prime power and Hall sextic residue designs and their Hadamard matrices. Outside matrix orders $16$ and $32$, every signed symmetry fixes the added row and column. Up to a common sign it comes from a translation and a field map preserving the difference set. Theorem~\ref{twin} proves the formula conjectured by \'O Cath\'ain and Stafford~\cite[Conjecture~1]{ocs} for $q>3$ and gives the twin multipliers. The group at $(3,5)$ is larger. Theorems~\ref{twin} and~\ref{hall} answer Problems~41 and~39 of \'O Cath\'ain~\cite{baumert}, respectively. See also~\cite[Problems~6.18 and~6.19]{thesis}.
+
+\sub{Comparing matrices without constructing them}
+Given two Hadamard difference sets $D,D'$ in a group of prime order $p$, one can decide whether they give the same matrix up to row and column permutations and sign changes. Theorem~\ref{prime} reduces the search to $p-1$ trials. Subtract the mean of each set modulo $p$, then try each nonzero scaling. A match gives an explicit equivalence. If none matches, no signed equivalence exists.
+
+The scalings that fix the first centered set are its \emph{multipliers}. If there are $m$ of them, the design and signed matrix groups have orders $pm$ and $2pm$ for $p>11$ outside the Paley and binary Singer classes. The same comparison tests for those exceptions. On $127$ points three designs have groups of order $889$ and their matrices have groups of order $1778$. The test still distinguishes all three (Section~\ref{sec:127}).
+
+\sub{What the full groups decide}
+\'O Cath\'ain~\cite[Theorem~45 and p.~18]{baumert} determined when Singer, Paley, twin prime power and Hall difference sets are equivalent. He left open whether two inequivalent sets from different families could give isomorphic designs or equivalent matrices. Corollary~\ref{sep} shows that neither can happen.
+
+A group that builds a design by translating one subset must act \emph{regularly} on its points. Exactly one group element must take any given point to any specified point. In the Fano plane, eight conjugate subgroups of order seven can supply the translations. For our twin and Hall designs outside orders $16$ and $32$, the translations form the unique abelian regular subgroup. For Hall they are the only regular subgroup. For twins Theorem~\ref{th:develop} gives arithmetic tests for two kinds of nonabelian regular groups. At $(25,27)$ the same $675$-point design arises from the additive group and two nonabelian groups, one nilpotent and one nonnilpotent.
+
+The twin design on $529\,983$ points also admits both kinds. Could the construction of Davis, Polhill, Smith and Swartz~\cite[Theorems~4.6 and~5.3]{dpss} give this design? Their group has a direct factor of order $729$ containing an element of order $27$. In a regular action of that product on the classical design, every element of this factor would have order at most $9$. Corollary~\ref{dpss-test} excludes their metacyclic construction in general when the neighboring order is a prime power. It also excludes signed equivalence of the bordered matrices.
+
+\sub{The idea of the proof}
+Translations fix the added row and act transitively on all other rows. A symmetry moving it would therefore make the row action doubly transitive, which earlier work excludes outside the two exceptions~\cite{ocs,dbl,baumert}. We give a group-theoretic proof for each family. Fixing the border lets us recover the design.
+
+For twins the key step is to recover the two field coordinates from incidence alone, as \'O Cath\'ain suggested~\cite{thesis}. We show that an automorphism preserves at least one partition into parallel lines. The inner product of two rows, restricted to one class of columns, then detects agreement in the other coordinate. For Hall we count the symmetries that normalize the translations. For general prime order we use Sylow conjugacy to align two translation groups, even when the original equivalence moves the border.
+
+\subsection{The constructions and their groups}
+Let $V$ be an abelian group of order $4t-1$. A \emph{Hadamard difference set} in $V$ is a subset $D$ of size $2t-1$ such that every nonzero element of $V$ occurs $t-1$ times as an ordered difference of elements of $D$. Thus $D$ has parameters $(4t-1,2t-1,t-1)$. The design $\Delta$ has point set $V$ and one block $u+D$ for each $u\in V$. Put a $+1$ at $(x,u)$ if $x$ lies in this block and a $-1$ otherwise. Bordering the resulting matrix $B$ gives
+\[
+ H=\begin{pmatrix}1&\one\tr\\ \one&B\end{pmatrix},\qquad
+ B(x,u)=2\one_D(x-u)-1 .
+\]
+Here $\one$ is the all-ones column. The difference counts give $BB\tr=4tI-J$, where $J$ is the all-ones matrix. Since $B\one=-\one$, we have $HH\tr=4tI$. We label the added row and column by $\infty$.
+
+A \emph{signed automorphism} of $H$ is a pair of signed permutation matrices $(P,Q)$ with $PHQ\tr=H$. We write $\mathcal A(H)$ for this group and exclude transposition. The pair $(-I,-I)$ changes every row sign and every column sign, so it always fixes $H$. It generates the factor $C_2$ in both theorems. A \emph{multiplier} of $D$ is an additive automorphism of $V$ that takes $D$ to a translate. We write $\operatorname{Mult}(D)$ for the group of multipliers.
+
+\sub{Twin prime powers}
+Let $q=p^a$ and $r=q+2=\ell^b$ be odd prime powers, with $p,\ell$ prime. Write $\chi_q,\chi_r$ for the quadratic characters of the two fields, extended by zero. The twin prime power difference set~\cite{ocs} consists of one axis and all pairs of nonzero elements of equal character. Thus
+\[
+ D=(\F_q\times\{0\})\cup\{(x,y):\chi_q(x)\chi_r(y)=1\}.
+\]
+The matrix has order $4t=(q+1)^2$.
+
+\begin{theorem}[Twin prime powers]\label{twin}
+If $q>3$, the full design group consists of the maps
+\[
+ (x,y)\longmapsto (c x^{p^i}+u,\ d y^{\ell^j}+v),
+ \qquad \chi_q(c)=\chi_r(d)\ne0 .
+\]
+Here $i$ and $j$ range modulo $a$ and $b$, respectively, and $(u,v)$ is arbitrary. The multiplier group is the stabilizer of $(0,0)$. The full signed group satisfies
+\[
+ \mathcal A(H)\cong C_2\times\Aut(\Delta),
+ \qquad |\mathcal A(H)|=abqr(q-1)(r-1).
+\]
+\end{theorem}
+
+\sub{Hall sextic residues}
+Problem~39 of~\cite{baumert} allows a prime power $q=p^\alpha=x^2+27>31$. In that notation the proposed formulas are
+\[
+ \Aut(\Delta)=(\F_q,+)\rtimes C_{(q-1)/6},\qquad
+ \mathcal A(H)\cong C_2\times\Aut(\Delta).
+\]
+In fact $q=p$. The answer to Problem~38 of~\cite{baumert} follows from the 2006 work of Bugeaud, Mignotte and Siksek~\cite[Theorem~1 and the table for $D=27$]{bms} and a factorization. For $\alpha\ge3$ their only solution is $(x,p,\alpha)=(0,3,3)$. For $\alpha=2$, the factors $p-|x|$ and $p+|x|$ of $27$ give $p=14$ or $6$, neither prime.
+
+Let $p=x^2+27$ be prime, so $p\equiv7\pmod{12}$. The sixth powers form the cyclic group $U=(\F_p^\times)^6$ of order $(p-1)/6$. Choose a primitive element $z$ with $3\in zU$. This is possible because $3$ lies in class $1$ or $5$ modulo six for any initial generator~\cite[p.~70, footnote~4]{gun}. Inverting the generator interchanges these classes. With this choice Hall's difference set in $(\F_p,+)$ is~\cite[Theorem~3.5.8]{gun}
+\[
+ D=U\cup zU\cup z^3U .
+\]
+The matrix has order $4t=p+1$.
+
+\begin{theorem}[Hall sextic residues]\label{hall}
+If $p>31$, then
+\[
+ \operatorname{Mult}(D)=U,\qquad \Aut(\Delta)=(\F_p,+)\rtimes U ,
+\]
+where $U$ acts by multiplication. The full signed group satisfies
+\[
+ \mathcal A(H)\cong C_2\times\Aut(\Delta),
+ \qquad |\mathcal A(H)|=p(p-1)/3 .
+\]
+\end{theorem}
+
+\section{When the border is fixed}
+We first reduce the matrix problem to a problem about permutations. The common sign change acts trivially on the row and column indices. Factor it out and write
+\[
+ G=\mathcal A(H)/\langle(-I,-I)\rangle .
+\]
+Let $R$ be the image of $G$ on the row indices. We allow the map $G\to R$ to have a kernel. Adding the same element of $V$ to the finite row and column labels preserves $x-u$, so these translations form a subgroup $T\cong V$. We also write $T$ for its faithful image in $R$.
+
+\begin{lemma}\label{red}
+If $R$ is transitive it is doubly transitive. Otherwise both border indices are fixed and $\mathcal A(H)=\langle(-I,-I)\rangle\times\Aut(\Delta)$, with design automorphisms acting by permutations.
+\end{lemma}
+\begin{proof}
+The stabilizer of $\infty$ contains $T$, which is transitive on the other rows~\cite[Lemma~11]{ocs}. Thus if $R$ moves $\infty$ at all, it acts doubly transitively. Otherwise it fixes $\infty$. Inverting both finite labels takes $H$ to $H\tr$ because $B(-x,-u)=B(u,x)$. The border column is therefore fixed as well.
+
+Each entry in the border row is positive, so every column sign must equal the sign of that row. The border column gives the same conclusion for the row signs. Removing the common sign leaves permutations that preserve incidence. Conversely, every design automorphism extends to $H$ by fixing the border.
+\end{proof}
+
+We will also need to distinguish some ordered pairs of points in the design. The next lemma ensures that they cannot all lie in one orbit.
+
+\begin{lemma}\label{design}
+If $4t-1>11$ and $R$ is intransitive, then $\Aut(\Delta)$ is not doubly transitive on points.
+\end{lemma}
+\begin{proof}
+Suppose the design group is doubly transitive. The number of points $v=4t-1$ is odd and exceeds both $11$ and twice the block size $k=2t-1$. Kantor's classification~\cite{kan} leaves only the projective point--hyperplane designs. The other possibilities have even degree or degree $11$. Over a field of size $s$ the projective parameters satisfy $v=sk+1$. Here $v=2k+1$, so $s=2$.
+
+Label the points and hyperplanes by nonzero binary vectors. Incidence means that the dot product vanishes. The border then supplies the two zero vectors, giving the Sylvester matrix with entries $(-1)^{x\cdot y}$. Translating $x$ by $a$ multiplies column $y$ by $(-1)^{a\cdot y}$. These column signs compensate for every row translation, contrary to the intransitivity of $R$.
+\end{proof}
+
+To apply Lemma~\ref{red}, we rule out double transitivity on the rows. We use Ito's classification as stated in~\cite[Theorem~13]{ocs} and~\cite[Theorem~10]{dbl}. In the non-affine case the degree is $12$, $36$ with group $\operatorname{Sp}_6(2)$, or $w+1$ with $w$ a prime power and the natural $\PSL_2(w)$ contained in $R$. In the affine case the degree is an even prime power $2^e$. The next lemma restricts the translations in this last case.
+
+\begin{lemma}\label{aff}
+If $R$ is affine doubly transitive of degree $2^e$, then $T$ is cyclic. The group induced by $N_R(T)$ on $T$ by conjugation has order at most $e$.
+\end{lemma}
+\begin{proof}
+Take $\infty$ as the origin of the binary affine space. Its stabilizer acts faithfully by linear maps. Since $T$ is transitive on the nonzero vectors, no proper nonzero subspace is $T$-invariant. Consider the algebra $K=\F_2[T]$ generated by these maps. It is commutative because $T$ is abelian. The kernel of any nonzero member of $K$ is $T$-invariant and hence zero. Thus $K$ is a finite field.
+
+Every $K$-line is $T$-invariant, so the space has dimension one over $K$. It follows that $|K|=2^e$ and $T=K^\times$ by counting. In particular $T$ is cyclic. Each element of $N_R(T)$ fixes $\infty$, the unique fixed point of $T$. Conjugation by that element preserves $K$ and induces a field automorphism. There are only $e$ such automorphisms.
+\end{proof}
+
+\section{Recovering the two field coordinates}
+\begin{proof}[Proof of Theorem~\ref{twin}]
+Apply any map in the theorem to both points and block labels. The translations cancel in each difference. Field automorphisms preserve quadratic characters, and the two scalar factors have equal character. The map therefore preserves incidence. We will show that every design automorphism has this form. First we explain why the design accounts for all signed symmetries up to the common sign.
+
+\sub{Fixing the border}
+Suppose $R$ is transitive. By Lemma~\ref{red} it is doubly transitive. In the affine case Lemma~\ref{aff} forces the additive group of $\F_q\times\F_r$ to be cyclic, so $q$ and $r$ are both prime. The degree $(q+1)^2$ is a power of two, so $q+1$ is also a power of two. Yet one of the three consecutive integers $q,q+1,r$ is divisible by three, which is impossible for $r>q>3$.
+
+In the non-affine case the degree is at least $36$, and the degree minus one is $qr$, which has two distinct prime divisors. Only degree $36$ remains. In that case $T$ is cyclic of order $35$. An element of order $35$ in $\GL_6(2)$ would be semisimple, with eigenvalue orders having least common multiple $35$. An eigenvalue of order $35$ has degree $12$ over $\F_2$. Separate eigenvalues of orders $5$ and $7$ require degrees $4$ and $3$, respectively. Neither possibility fits in six dimensions, so $\operatorname{Sp}_6(2)$ cannot contain $T$.
+
+The row action is therefore intransitive. Lemma~\ref{red} fixes the border and reduces the problem to $\Aut(\Delta)$. Lemma~\ref{design} tells us that this group has more than one orbit on ordered pairs of distinct points.
+
+\sub{Finding one coordinate partition}
+The maps in the theorem already give a subgroup of $\Aut(\Delta)$. To find a partition that the full group preserves, consider the four orbits of this subgroup on ordered pairs of distinct points. Translate the first point to zero. Denote the orbits on the two axes by $X,Y$ and the orbits off the axes by $P,N$, according as the character product is $+1$ or $-1$. On an axis we can choose the unused scalar to match either character. Off the axes the two ratios that carry one difference to another have equal characters exactly when the character products agree.
+
+Each orbit of the full group is a union of some of these four orbits. Reversing an ordered pair preserves each axis and interchanges $P$ and $N$ because $q$ and $r$ are opposite modulo four. Thus any orbit containing an axis and part of $P$ or $N$ contains both $P$ and $N$. The other axis must then remain separate, since the action is not doubly transitive.
+
+If the two axes merged, the same argument would make $X\cup Y$ an orbit by itself. But in the graph with edge set $X\cup Y$, adjacent points along the two axes have $q-2$ and $r-2$ common neighbors, respectively. This count distinguishes the axes. Hence at least one axis is invariant. Adding the diagonal to that relation gives a partition into parallel lines, which we call fibers.
+
+\sub{Matching point fibers to block fibers}
+Write a point as $(i,x)$ and a block label as $(j,u)$. The outer indices $i,j$ lie in $\F_s$ and name the fibers. The inner coordinates $x,u$ lie in $\F_m$, where $\{s,m\}=\{q,r\}$. A block with label $(j,u)$ singles out point fiber $j$ by its intersection size. The intersection with fiber $i$ has size
+\[
+\begin{array}{c|cc}
+ & i=j & i\ne j\\ \hline
+s=r & q & (q-1)/2\\
+s=q & 1 & 1+(r-1)/2
+\end{array}
+\]
+The two entries in each row differ. Thus an automorphism must use the same permutation $\pi$ on the outer indices of points and blocks. It can so far act within the fibers by separate permutations $f_i$ on points and $g_j$ on blocks.
+
+\sub{Detecting equality in the other coordinate}
+We now show that the permutations $f_i$ agree across all fibers. The full inner product of any two distinct rows of $B$ is $-1$, so it cannot distinguish pairs with the same inner coordinate. Restrict the rows instead to one block fiber $j$. For $i\ne j$ the corresponding submatrix is
+\[
+ B_{ij}=\delta I+\chi_s(i-j) C,\qquad C_{xu}=\chi_m(x-u),
+\]
+where $\delta=-1$ if $s=r$ and $\delta=1$ if $s=q$.
+
+Given $i\ne k$, choose $j$ so that $\chi_s(i-j)=\chi_s(k-j)\ne0$. Such a choice exists because $(i-j)/(k-j)$ runs through every value except $1$ as $j$ varies away from $k$, and $s\ge5$. With this choice the two submatrices $B_{ij}$ and $B_{kj}$ agree. Rows $(i,x)$ and $(k,x)$ therefore have restricted inner product $m$.
+
+We have yet to show that the two outer signs agree after an automorphism. We therefore need a bound for either choice of signs. The character matrix satisfies $CC\tr=mI-J$. Indeed, when $x\ne y$, summing $\chi_m((x-u)/(y-u))$ over $u\ne y$ gives $-1$ by the same ratio argument. For any $a',b'\in\{1,-1\}$ the restricted inner products are entries of
+\[
+ (\delta I+a'C)(\delta I+b'C)\tr
+   =I+\delta(a'C+b'C\tr)+a'b'(mI-J).
+\]
+Every off-diagonal entry has absolute value at most three. Since $m>3$, the images of our two rows must still have equal inner coordinate. Thus $f_i(x)=f_k(x)$ for every $x$.
+
+For columns in fibers $j,l$, choose $i$ with $\chi_s(i-j)=\chi_s(i-l)\ne0$. Applying the same bound to $B_{ij}\tr B_{il}$, using $C\tr C=mI-J$, gives $g_j=g_l$. We now have just two inner permutations, $f$ on points and $g$ on blocks.
+
+\sub{Determining the coordinate maps}
+For $i\ne j$, preservation of incidence says that
+\[
+ \delta\one_{x=u}+\chi_s(i-j)\chi_m(x-u)
+ =\delta\one_{f(x)=g(u)}+\chi_s(\pi(i)-\pi(j))\chi_m(f(x)-g(u)).
+\]
+Fix $i,x,u$ and sum over $j\ne i$. Both outer character sums vanish, leaving $\one_{x=u}=\one_{f(x)=g(u)}$. Taking $u=x$ gives $f=g$. For $x\ne u$ we obtain
+\[
+ \frac{\chi_m(f(x)-f(u))}{\chi_m(x-u)}
+ =
+ \frac{\chi_s(i-j)}{\chi_s(\pi(i)-\pi(j))}.
+\]
+The sides depend on disjoint pairs of variables, so both equal a constant in $\{1,-1\}$. Multiply each output by a scalar of that character. Both permutations now preserve the quadratic character of differences. By Carlitz's theorem~\cite[Theorem~1]{lenstra}, each original map is a field automorphism followed by scaling and translation. The common constant says that the two scalars have the same character.
+
+\sub{Multipliers and the group order}
+Every multiplier fixes zero and induces a design automorphism. Conversely, the maps just found that fix zero are additive and preserve $D$. There are $(q-1)(r-1)/2$ pairs of scalars of equal character. Each coordinate map determines its translation and scalar by its values at zero and one, and then determines the field automorphism. We have $qr$ choices of translation and $ab$ choices of field automorphisms. Including the two common signs from Lemma~\ref{red} gives the stated order.
+\end{proof}
+
+Put $L=\{(c,d)\in\F_q^\times\times\F_r^\times:\chi_q(c)=\chi_r(d)\}$. The group just determined has the decomposition
+\[
+ \Aut(\Delta)\cong (\F_q\times\F_r,+)\rtimes\bigl(L\rtimes(C_a\times C_b)\bigr),
+\]
+where the two cyclic groups act by Frobenius on their respective coordinates.
+
+\section{Hall sextic residues}
+In a prime field every multiplier is a scalar. To use the number of multipliers to bound the row group, we first identify the permutations of the rows that normalize the translations. There is one point to check. A permutation in $R$ may have several lifts to $G$, and we need one that normalizes translations on the columns as well.
+
+\begin{lemma}\label{lift}
+For any Hadamard difference set $D$ in the additive group of a prime field $\F_p$, we have
+\[
+ N_R(T)=T\rtimes\operatorname{Mult}(D)
+\]
+on the finite rows, where multipliers act by scaling.
+\end{lemma}
+\begin{proof}
+Let $\rho:G\to R$ be the row action and write $\widetilde T$ for the simultaneous translations in $G$. The kernel of $\rho$ is a $2$-group. Indeed, its preimage in $\mathcal A(H)$ embeds in the group of diagonal row signs, since $PH=HQ$ determines $Q$ from $P$.
+
+Suppose $\rho(g)$ normalizes $T$. Then $g$ normalizes $L=\rho^{-1}(T)$. Since $|T|=p$ and the kernel is a $2$-group, $\widetilde T$ is a Sylow $p$-subgroup of $L$. By Sylow conjugacy there is a $k\in L$ such that $kg$ normalizes $\widetilde T$. This correction changes the row permutation by $\rho(k)\in T$. Multiplying on the left by the simultaneous translation lifting $\rho(k)^{-1}$ restores the original row permutation while still normalizing $\widetilde T$.
+
+The resulting lift fixes both border indices, since each is the unique fixed point of $\widetilde T$ on its side. It induces a design automorphism by the sign argument in Lemma~\ref{red}. Its point permutation $f$ conjugates translation by one to translation by some $c\ne0$. Hence $f(y+1)=f(y)+c$. As the field is prime, this gives $f(y)=cy+b$. The image of the block $D$ shows that $c$ is a multiplier.
+
+Conversely, suppose $cD=D+h$. The maps $y\mapsto cy+b$ on points and $u\mapsto cu+b+h$ on block labels preserve incidence and normalize the simultaneous translations. They extend over the border, as required.
+\end{proof}
+
+We can now exclude both kinds of doubly transitive action by comparing their normalizers with the one in Lemma~\ref{lift}. The following test applies to any Hadamard difference set in a group of prime order.
+
+\begin{proposition}\label{gap}
+Let $D$ be a Hadamard difference set in $(\F_p,+)$, with $p>11$ prime, and put $m=|\operatorname{Mult}(D)|$. Suppose that
+\[
+ m<(p-1)/2,\qquad
+ m>e\ \text{ if }\ p+1=2^e .
+\]
+Then $\Aut(\Delta)=T\rtimes\operatorname{Mult}(D)$ and $\mathcal A(H)\cong C_2\times\Aut(\Delta)$.
+\end{proposition}
+\begin{proof}
+Suppose $R$ is transitive and hence doubly transitive. In the affine case the multipliers act faithfully on $T$ by Lemma~\ref{lift}. Lemma~\ref{aff} then gives $m\le e$, contrary to the second inequality.
+
+In the non-affine case $p+1$ is neither $12$ nor $36$, so $R$ contains the natural $\PSL_2(p)$. Since $p$ divides $(p+1)!$ just once, a Sylow $p$-subgroup of $\PSL_2(p)$ is conjugate to $T$ in $R$. The upper triangular subgroup normalizes one such Sylow subgroup and has order $p(p-1)/2$. This contradicts the first inequality, since Lemma~\ref{lift} gives $|N_R(T)|=pm$.
+
+Thus $R$ fixes the border row. By Lemmas~\ref{red} and~\ref{design}, the action on the finite rows is the design group and is not doubly transitive. Burnside's theorem on groups of prime degree now puts the design group in the affine group. To see the application directly, choose an orbit on ordered pairs of distinct points. Translation invariance makes membership depend only on the difference of the two points. The allowed differences form a nonempty proper subset of $\F_p^\times$. Every permutation preserving this relation is affine by~\cite[Proposition~1]{mul}. Hence the whole group normalizes $T$, and Lemma~\ref{lift} gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hall}]
+We first show that every multiplier fixes $D$ as a set. Each coset of $U$ sums to zero in $\F_p$ since $|U|>1$. Summing the elements on both sides of $cD=D+b$ gives $|D|b=0$, so $b=0$. Multiplication by $z^j$ adds $j$ to the three coset indices $0,1,3$ modulo six. Only the zero shift preserves this set of indices. Thus $\operatorname{Mult}(D)=U$.
+
+It remains to check the bounds in Proposition~\ref{gap}. Here $m=(p-1)/6<(p-1)/2$. If $p+1=2^e$, then $p>31$ gives $e\ge6$. Induction from $e=6$ gives $(2^e-2)/6>e$. The proposition now gives both groups, with $|\mathcal A(H)|=2pm=p(p-1)/3$.
+\end{proof}
+
+\section{A comparison test for every prime order}\label{sec:compare}
+For cyclic designs on a prime number of points, isomorphism reduces to a multiplier test by the theory of cyclic relational structures~\cite{palfy}. See also~\cite[Remark~15]{baumert}. A signed equivalence of bordered matrices need not preserve the design we started with. The next argument shows how to choose one that does.
+
+\begin{theorem}[Prime-order equivalence and automorphism groups]\label{prime}
+Let $D,D'$ be Hadamard difference sets in $(\F_p,+)$, with $p$ prime. Their bordered matrices are signed equivalent if and only if
+\[
+ D'=aD+b\qquad(a\in\F_p^\times,\ b\in\F_p).
+\]
+If $p>11$ and $D$ is equivalent to neither a Paley nor a binary Singer set, then
+\[
+ \Aut(\Delta)=T\rtimes\operatorname{Mult}(D),\qquad
+ \mathcal A(H)\cong C_2\times\Aut(\Delta).
+\]
+\end{theorem}
+\begin{proof}
+A signed equivalence conjugates the simultaneous translations into the target signed group. Both this image and the target translations are Sylow $p$-subgroups. Indeed, the kernel on row indices is a $2$-group by the proof of Lemma~\ref{lift}, and $p$ divides $(p+1)!$ only once. Compose with a target automorphism to make the two translation groups coincide. The equivalence now matches their unique fixed indices on both sides, so all signs agree. The point permutation conjugates translation by one to translation by some $a\ne0$, hence has the form $x\mapsto ax+c$. Its image of $D$ is a block of the target design. This gives $D'=aD+b$. Conversely, the point map $x\mapsto ax+b$ and the block map $u\mapsto au$ give the required equivalence.
+
+For the group formulas, suppose the row action is transitive, hence doubly transitive. In the non-affine case the order is neither $12$ nor $36$, so the matrix is Paley by~\cite[Corollary~24]{dbl}. In the affine case $p+1=2^e$ with $e$ an odd prime, since $p>11$ is prime. The affine case of Moorhouse's classification~\cite[Theorem~1.2 and Section~5]{moor} then gives a Sylvester matrix. Indeed, the other affine family in that classification has square order. The Sylvester matrix is the bordered binary Singer design, obtained by labelling the nonzero vectors and hyperplanes by powers of a primitive field element and using the trace pairing. Any complex row and column scalings between real sign matrices reduce to signs by cancelling a common phase. In either case the first assertion forces the corresponding difference-set equivalence. This contradicts the hypotheses. The row action is therefore intransitive, and the last paragraph of the proof of Proposition~\ref{gap} gives both formulas.
+\end{proof}
+
+\newpage
+\sub{How to apply the test}
+Put $c_D=|D|^{-1}\sum_{x\in D}x$ in $\F_p$ and $D_0=D-c_D$. Since $0<|D|<p$, this is the unique translate with sum zero. For each $a\ne0$,
+\[
+ aD_0=D'_0\quad\Longleftrightarrow\quad D'=aD+(c_{D'}-ac_D).
+\]
+A match supplies the translation as well as the scale. For example, the mean of $\{0,1,3\}$ modulo seven is $4/3=6$. Subtracting it gives $\{1,2,4\}$, the Paley set. Thus $a=1$, $b=1$ certifies equivalence of their bordered matrices.
+
+For $D'=D$ the successful scales are precisely the multipliers. List the elements of each $aD_0$ in increasing order, using residues $0,\ldots,p-1$. The lexicographically least of the $p-1$ lists is a canonical representative. Two such representatives agree exactly when the matrices are signed equivalent.
+
+The program \texttt{code/prime\_hadamard.py} in the \href{https://github.com/jeff-kline/hadamard-twin-hall-automorphisms}{release repository} checks the difference counts and returns this representative, the multipliers and both group orders. For two inputs it also returns $a,b$ when a match exists. It checks for the Paley and binary Singer classes before applying the group formulas. Section~\ref{sec:127} illustrates why this matters.
+
+\section{Other groups that give the same design}\label{sec:regular}
+A difference set in a group $K$ gives a design on $K$ whose blocks are its left translates. We call this a \emph{development} over $K$. We now decide when a nonabelian group can give the same design as the original abelian group. The distinction between nilpotent and nonnilpotent groups has a concrete meaning here. In a nilpotent regular group, each Sylow subgroup acts on just one field. In the other case, a Sylow subgroup can also act on the field of the other characteristic.
+
+\begin{theorem}\label{th:develop}
+For each design in Theorems~\ref{twin} and~\ref{hall}, the translations $T$ form the unique abelian regular subgroup of $\Aut(\Delta)$. In the Hall case $T$ is the only regular subgroup. In the twin case a nonabelian regular subgroup exists if and only if
+\[
+ \gcd\bigl(qr,ab(q-1)(r-1)\bigr)>1.
+\]
+More precisely, for $q=p^a$ and $r=\ell^b$, the two tests below distinguish the possible types. They can hold separately or together.
+\[
+\begin{array}{ll}
+\toprule
+\text{Type of regular subgroup} & \text{Necessary and sufficient condition}\\
+\midrule
+\text{Nonabelian and nilpotent} & p\mid a\quad\text{or}\quad \ell\mid b\\
+\text{Nonnilpotent} & p\mid b(r-1)\quad\text{or}\quad \ell\mid a(q-1)\\
+\bottomrule
+\end{array}
+\]
+The same criteria decide whether $\Delta$ is a development over a group of the indicated type. They still apply if we require only signed equivalence of the bordered matrices.
+\end{theorem}
+
+\begin{proof}
+Left multiplication acts regularly on the points of a development. Conversely, let $K$ be a regular subgroup of $\Aut(\Delta)$. In both theorems each automorphism induces the same permutation on points and on block labels. Thus $K$ acts regularly on both. Label point $g(0)$ and block $g(0)+D$ by $g\in K$. In these labels the block at the identity is
+\[
+ E=\{g\in K:g(0)\in D\},
+\]
+and the block at $h$ is $hE$. The constant intersection size of distinct blocks gives the difference-set property for $E$.
+
+Suppose instead that we have only a signed equivalence from a bordered development to $H$. It conjugates the regular group of the development into $\mathcal A(H)$. On each side that subgroup has exactly one fixed index. Since the whole target group fixes the border, the equivalence must carry the border row and column to their counterparts. All border entries are positive, so all signs agree. The equivalence therefore restricts to a design isomorphism.
+
+\sub{Uniqueness of the abelian action}
+For Hall sextic residues every regular subgroup has order $p$. By Theorem~\ref{hall} the translations form a normal Sylow $p$-subgroup, so they are the only possibility.
+
+For twin prime powers, let $K$ be abelian and regular. Project $K$ onto either field, writing its size as $m=d^f$ with $d$ prime. The image $A$ is transitive and abelian. An element fixing one point then fixes every point, so $A$ is regular and $|A|=m$. Compare the argument for a single field in~\cite[Section~5.1]{dbl}.
+
+We show that $A$ contains enough translations to force all its elements to be translations. Removing the translation part maps $A$ to a group of maps $x\mapsto cx^{d^j}$. This image is a $d$-group. Its intersection with the scalar group is trivial because $d\nmid m-1$. It therefore embeds in the field automorphism group, of order $f$. Hence $A$ contains at least $m/f$ translations. This exceeds $\sqrt m$, since $f<3^{f/2}\le\sqrt m$.
+
+Every element of $A$ commutes with these translations, so its linear part fixes each of their translation vectors. A nonidentity scalar fixes only zero. If the field automorphism is nontrivial, ratios of nonzero fixed vectors lie in its fixed field, a proper subfield of $\F_m$. There are then at most $\sqrt m$ fixed vectors, including zero. Only the identity linear part can fix all the required vectors. Thus both projections consist of translations. Since $|K|=qr$, we get $K=T$.
+
+\sub{Why the divisibility conditions are necessary}
+Let $K$ now be any regular subgroup in the twin case. Suppose first that $K$ is nilpotent. Its Sylow $\ell$-subgroup is normal, so its image on the $q$-coordinate is normal in the transitive image of $K$. All its orbits there have the same size. That size is an $\ell$-power dividing $q=p^a$, so it is one. Similarly the Sylow $p$-subgroup acts trivially on the $r$-coordinate. The two groups of possible linear parts have orders $a(q-1)$ and $b(r-1)$. If $p\nmid a$ and $\ell\nmid b$, both Sylow subgroups must act by translations. Then $K=T$, which is abelian.
+
+For the second row, suppose $p\nmid b(r-1)$ and $\ell\nmid a(q-1)$. No $p$-subgroup can act nontrivially on the $r$-coordinate, since the full group of maps on that coordinate has order $rb(r-1)$. Likewise every $\ell$-subgroup acts trivially on the $q$-coordinate. A Sylow $p$-subgroup and a Sylow $\ell$-subgroup of $K$ therefore commute elementwise. Their direct product has order $qr$ and equals $K$, so $K$ is nilpotent.
+
+\sub{A new group law with the same labelled blocks}
+We give one construction for both rows of the table. Write the fields in either order as $X=\F_{d^f}$ and $Y=\F_{e^h}$, with $d,e$ prime. Let $\lambda:X\to\F_d$ be the absolute trace. It is additive and surjective. We will choose an additive automorphism $S$ of $X\times Y$ of order $d$ that preserves $D$ and leaves the trace of the first coordinate unchanged. Use the trace to choose the power of $S$ in the product
+\[
+ (x,y)\circ(u,v)=(x,y)+S^{\lambda(x)}(u,v).
+\]
+Here we identify $\F_d$ with the exponents modulo $d$. Let $L_z$ denote left multiplication by $z$ under $\circ$. The trace of the first coordinate adds under this product. Thus the exponents add on composition and $L_zL_w=L_{z\circ w}$. These maps form a group of design automorphisms. Since $L_z(0)=z$, the action is regular. Since $S(D)=D$, we have $L_z(D)=z+D$ for each label $z$. Left multiplication permutes these blocks by $L_z(u+D)=(z\circ u)+D$. This is an instance of combinatorial transfer~\cite[Theorem~1.1]{transfer}.
+
+\sub{Acting on the first field}
+If $d\mid f$, take $S(u,v)=(u^{d^{f/d}},v)$. This field automorphism has order $d$ and preserves both the trace and the quadratic characters. The resulting group is a direct product of a $d$-group on $X$ and the translations on $Y$, so it is nilpotent. Surjectivity of the trace gives an element with nonidentity linear part. The group therefore differs from $T$ and must be nonabelian by the uniqueness proved above.
+
+\sub{Acting on the second field}
+If $d\mid h(e^h-1)$, Cauchy's theorem gives an element $\sigma$ of order $d$ in the group of maps $v\mapsto cv^{e^j}$ on $Y$. Each such map permutes the two nonzero square classes. Since $d$ is odd, $\sigma$ fixes each class. Thus $S(u,v)=(u,\sigma(v))$ preserves $D$ and leaves the first coordinate unchanged.
+
+Conjugation by $(x,0)$ acts on $\{0\}\times Y$ as $\sigma^{\lambda(x)}$. This action is nontrivial, so the two Sylow subgroups $X\times\{0\}$ and $\{0\}\times Y$ do not commute elementwise. Thus the group is nonnilpotent. Taking either field first proves both rows. Together they give the gcd criterion since $p\nmid q-1$ and $\ell\nmid r-1$.
+\end{proof}
+
+\subsection{Examples and comparisons}\label{sec:examples}
+At $(7,9)$ every nonabelian regular group is nonnilpotent. For instance, $2$ has order three in $\F_7^\times$, so we can use the product
+\[
+ (x,y)\circ(u,v)=(x+2^{\operatorname{Tr}_{9/3}(y)}u,\ y+v).
+\]
+At $(27,29)$ only the nilpotent type occurs among nonabelian regular groups. At $(25,27)$ both types occur. Together with the translations they give the three pairwise nonisomorphic groups on the same $675$ points described in the introduction.
+
+\subsection{Comparison with the nonabelian Stanton--Sprott construction}
+Davis, Polhill, Smith and Swartz~\cite[Theorem~5.3]{dpss} construct difference sets in a direct product of groups whose orders differ by two. To decide whether one of their designs can be classical, we can sometimes rule out the entire product group by looking at a single element.
+
+\begin{corollary}\label{dpss-test}
+Let $p$ be an odd prime and $t\ge2$. Suppose $w=p^{2t}\pm2$ is a prime power. Let $P$ have order $p^{2t}$ and contain an element of order $p^t$, and let $Q$ have order $w$. No development over $P\times Q$ is isomorphic to the classical twin design for these two field sizes. No Hadamard difference set in this product gives a bordered matrix signed equivalent to the classical matrix.
+\end{corollary}
+\begin{proof}
+Suppose $P\times Q$ acts regularly on the classical design. Its two factors have coprime prime-power orders, so their direct product is nilpotent. As in the proof of Theorem~\ref{th:develop}, $P$ acts trivially on the field of size $w$. It must therefore act faithfully on $\F_{p^{2t}}$.
+
+On that field the linear parts of the maps in Theorem~\ref{twin} form a group of order $2t(p^{2t}-1)$. Write $\nu_p(t)$ for the exponent of $p$ in $t$. Since $p$ is odd, raising any element of $P$ to the power $p^{\nu_p(t)}$ eliminates its linear part, leaving a translation of order at most $p$. Thus its original order divides $p^{1+\nu_p(t)}$. This is smaller than $p^t$ since $p^{t-1}>t$ for $p\ge3$ and $t\ge2$. The contradiction excludes the design isomorphism. The border argument in Theorem~\ref{th:develop} excludes signed equivalence as well.
+\end{proof}
+
+\sub{Application to a family}
+The metacyclic group $\widehat G_t$ of Davis, Polhill, Smith and Swartz~\cite[Theorem~4.6]{dpss} is a semidirect product of two cyclic groups of order $p^t$. It supplies the Paley-type partial difference set in their Theorem~5.3. Since $w\equiv3\pmod4$, the nonzero squares in $\F_w$ supply the skew Hadamard difference set for the other factor. Corollary~\ref{dpss-test} applies for either sign and for every admissible pair.
+
+\sub{The examples following Theorem~5.3 of \cite{dpss}}
+For $(81,83)$ and $(6561,6563)$ the gcd in Theorem~\ref{th:develop} is one. This excludes both nonabelian groups listed for the first pair and all four listed for the second.\footnote{For the second pair we use the group orders in~\cite[examples after Theorem~5.3]{dpss}. Their product is $6561\cdot6563=43\,059\,843$. The printed parameter $45\,724\,643$ disagrees with that product.} At $(727,729)$ the classical design admits both types of nonabelian regular group. The example on $529\,983$ points uses $(C_{27}\rtimes C_{27})\times C_{727}$. Its element of order $27$ exceeds the bound $3^{1+\nu_3(3)}=9$ above. Thus all seven groups are excluded at their respective orders. These comparisons concern each example and its classical counterpart. They do not compare examples with one another.
+
+\section{Exceptions and equivalence}\label{sec:exceptions}
+
+\subsection{Why orders 16 and 32 are different}
+At the twin pair $(3,5)$ and the Hall prime $31$, the difference sets are equivalent to Singer difference sets~\cite[Theorem~45]{baumert}. Their designs are the binary point--hyperplane designs of projective dimensions $3$ and $4$, respectively. Put $d=4$ in the twin case and $d=5$ in the Hall case. The design group is $\GL_d(2)$, and the bordered matrix is equivalent to the Sylvester matrix of order $2^d$.
+
+To see why the border can move, write the Sylvester entries as $(-1)^{x\cdot y}$. Translating either variable changes signs that we can absorb on the opposite side. To find all signed symmetries, let $\alpha,\beta$ be the row and column permutations of one such symmetry. Multiply the four entries in rows $0,x$ and columns $0,y$. Every sign occurs twice, so it cancels and leaves
+\[
+ (\alpha(x)+\alpha(0))\cdot(\beta(y)+\beta(0))=x\cdot y.
+\]
+After subtracting the two constant terms, the maps are surjective and preserve this pairing. Nondegeneracy forces them to be linear and inverse transposes of each other. Conversely, each such pair preserves the dot product, and we can compensate for the two translations by signs unique up to the common sign. Thus
+\[
+ G\cong(\F_2^d\times\F_2^d)\rtimes\GL_d(2),
+ \qquad |\mathcal A(H)|=2^{2d+1}|\GL_d(2)|.
+\]
+The linear group acts on the two factors by a matrix and its inverse transpose. Fixing both zeros in $G$ recovers the design group.
+
+At $31$ the calculation in Theorem~\ref{hall} still gives five multipliers. For $(3,5)$ every additive automorphism acts by scalars on the two prime factors. The unique full horizontal fiber and the unique vertical fiber containing one point determine the shift of a translate of $D$. A scalar pair fixes both distinguished fibers of $D$, so any multiplier preserves $D$. Matching the two characters gives four multipliers.
+
+\subsection{The closing question of \'O Cath\'ain}
+\'O Cath\'ain~\cite[Theorem~45]{baumert} determined when difference sets from different families are equivalent. In his closing paragraph~\cite[p.~18]{baumert} he left open the corresponding comparison of designs and matrices. A design isomorphism extends over the border. A signed equivalence need not preserve the border, so we prove the exclusion directly for matrices.
+
+\begin{corollary}[Four classical constructions]\label{sep}
+Choose two different families among binary Singer, Paley, twin prime power and Hall sextic residues. The designs are isomorphic exactly when the difference sets are equivalent. The same criterion holds for signed equivalence of the bordered matrices. The complete list, with $v$ the number of points, is
+\[
+\begin{array}{ll}
+\toprule
+\text{Types}&v\\
+\midrule
+\text{Singer and Paley}&3,\ 7\\
+\text{Singer and twin prime power}&15\\
+\text{Singer and Hall sextic residue}&31\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+The equivalences in~\cite[Theorem~45]{baumert} give the listed design isomorphisms and signed equivalences. To rule out all other coincidences, observe that signed equivalence conjugates the permutation groups on row indices.
+
+A twin parameter $v=q(q+2)$ has two distinct prime divisors, whereas Paley and Hall require a prime power. The twin and Hall matrices have two row orbits outside their respective exceptions, by Lemma~\ref{red} and the proofs of Theorems~\ref{twin} and~\ref{hall}. Singer and Paley matrices are row-transitive. This separates Hall from Paley for $v>31$ and separates both nonexceptional families from Singer, including the twin case $v=63$.
+
+At $v=31$ Hall coincides with Singer, so only the Singer--Paley comparison remains. The Sylvester row action is affine by the calculation above. For orders greater than $12$ the Paley row action is non-affine and doubly transitive~\cite[Corollary~24]{dbl}. The only common orders at most $12$ are $4$ and $8$.
+\end{proof}
+
+\subsection{Applying the test on 127 points}\label{sec:127}
+Baumert and Fredricksen~\cite{bf} obtained six inequivalent cyclic difference sets with parameters $(127,63,31)$, including the Singer, Paley and Hall sets~\cite[Section~5]{baumert}. Theorem~\ref{prime} separates their designs and bordered matrices. Here $p+1=2^7$. The Singer set and three others each have seven multipliers, so Proposition~\ref{gap} alone cannot settle these four cases. Only the Singer set among them gives the Sylvester matrix. Put $L=|\GL_7(2)|$.
+
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Class}&|\operatorname{Mult}(D)|&|\Aut(\Delta)|&|\mathcal A(H)|\\
+\midrule
+\text{Singer}&7&L&2^{15}L\\
+\text{Paley}&63&8\,001&2\,048\,256\\
+\text{Hall}&21&2\,667&5\,334\\
+\text{Each of the other three}&7&889&1\,778\\
+\bottomrule
+\end{array}
+\]
+
+The three classes in the last row have the same group orders. A single entry of their canonical lists distinguishes them. In the supplied examples A, B and C the fourteenth entries are $16$, $17$ and $20$, respectively.\par\smallskip
+For Singer use the Sylvester calculation in Section~\ref{sec:exceptions} with $d=7$ and \'O Cath\'ain~\cite[Corollary~31]{baumert}. For Paley the signed order is $2|\PSL_2(127)|$ by~\cite[Theorem~21]{dbl}. Its design group is the stabilizer of both border indices modulo the common sign. The row stabilizer in the effective group has order $127\cdot63$, already attained by the translations and square scalars. Theorem~\ref{hall} gives the Hall orders.
+
+For the remaining classes there is a short way to see the multiplier count. Translate each set to have sum zero, which makes every multiplier fix it as a set. Apply the Second Multiplier Theorem~\cite[Result~1.3]{gs} with $n_1=63-31=32$. We have $32>31$ and $\gcd(32,127)=1$. The only prime divisor of $n_1$ is $2$, so taking $t=2$ and $f_2=1$ gives multiplication by two as a multiplier. Its order modulo $127$ is seven. Its nonzero orbits have length seven, so a fixed set of size $63$ omits zero. The full multiplier group acts freely on the set, hence its order divides $63$. If the order exceeds seven, it is $21$ or $63$. In either case the group contains the sixth powers. As $127\equiv7\pmod{12}$, Hall's characterization~\cite[Theorem~37]{baumert} would then give Paley or Hall. Hence each remaining design has group $C_{127}\rtimes C_7$ and each signed group is its direct product with $C_2$.
+
+\sub{Independent checks}
+The script \texttt{verify-127.py} enumerates the $\binom{18}{9}$ unions of nine doubling orbits. It tests all $126$ nonzero differences, then identifies sets related by scaling. It finds $80$ sets of sum zero in six classes. For each representative it computes both group orders by the graph method below. To avoid rounding in the Singer case it multiplies successive orbit lengths along a stabilizer chain.
+
+\subsection{Computational checks}
+
+We computed the groups in the next table without supplying any automorphisms in advance. For the design we used the incidence graph, with points and blocks in separate color classes. For the matrix we replaced each row and column by two signed copies. We joined row $(i,\epsilon)$ to column $(j,\eta)$ whenever $\epsilon\eta=H_{ij}$. On each side the two copies of an index have no common neighbor. Orthogonality ensures that every other pair on that side has a common neighbor. The graph therefore determines the pairs of copies, and its color-preserving automorphism group is exactly $\mathcal A(H)$.
+
+The script \texttt{verify-regular-groups.py} uses \texttt{pynauty}~\cite{nauty} for both groups. It also verifies the products and labelled blocks in Section~\ref{sec:regular} for $(7,9)$, $(25,27)$ and $(27,29)$. No proof uses these checks.\par\smallskip
+\noindent\textbf{Group orders for the nine test cases}\par\nopagebreak
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Parameters} & \text{Matrix order} & |\Aut(\Delta)| &|\mathcal A(H)|\\
+\midrule
+(3,5)&16&20\,160&10\,321\,920\\
+(5,7)&36&420&840\\
+(7,9)&64&3\,024&6\,048\\
+(9,11)&100&7\,920&15\,840\\
+(11,13)&144&8\,580&17\,160\\
+\midrule
+p=31&32&9\,999\,360&20\,478\,689\,280\\
+p=43&44&301&602\\
+p=127&128&2\,667&5\,334\\
+p=223&224&8\,251&16\,502\\
+\bottomrule
+\end{array}
+\]
+
+The nonexceptional twin group orders agree with the table of \'O Cath\'ain and Stafford~\cite{ocs}. Crnkovi\'c~\cite{cr43} found automorphism groups of orders $301$ and $903$ for the two designs on $43$ points admitting a Frobenius group of order $301$. The Hall design gives the first value. For $(27,29)$ and $(29,31)$, Theorem~\ref{twin} gives design group orders $855\,036$ and $377\,580$, respectively, in agreement with~\cite[Section~5]{crtw}.
+
+\section*{Role of AI}
+
+AI assisted the derivations, the computer verification, the literature
+search and the exposition under the author's direction. Process-separated
+AI reviews checked the proofs and certificates; they are not independent
+expert peer review, and no independent human expert has examined the
+proofs. The release repository records the sources, the reviews and their
+dispositions.
+
+\begingroup\footnotesize
+\let\origbib\thebibliography
+\renewcommand{\thebibliography}[1]{\origbib{#1}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\begin{thebibliography}{99}
+\bibitem{bf} L. D. Baumert and H. Fredricksen, \href{https://ntrs.nasa.gov/citations/19670048006}{The cyclotomic numbers of order eighteen with applications to difference sets}, Math. Comp. 21 (1967), 204--219.
+\bibitem{bms} Y. Bugeaud, M. Mignotte and S. Siksek, \href{https://doi.org/10.1112/S0010437X05001739}{Classical and modular approaches to exponential Diophantine equations II. The Lebesgue--Nagell equation}, Compos. Math. 142 (2006), 31--62.
+\bibitem{cr43} D. Crnkovi\'c, \href{https://hrcak.srce.hr/file/3630}{Some Hadamard designs admitting a faithful action of Frobenius groups}, Math. Commun. 7 (2002), 65--70.
+\bibitem{crtw} D. Crnkovi\'c, \href{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/AMEN/2008/070307-1.pdf}{Construction of Menon designs with parameters $(784,378,182)$ and $(900,435,210)$}, Appl. Math. E-Notes 7 (2007), 124--130.
+\bibitem{dpss} J. A. Davis, J. Polhill, K. Smith and E. Swartz, \href{https://doi.org/10.5802/alco.416}{Nonabelian partial difference sets constructed using abelian techniques}, Algebr. Comb. 8 (2025), 399--419.
+\bibitem{gs} D. M. Gordon and B. Schmidt, \href{https://www3.ntu.edu.sg/home/Bernhard/Publications/pub/Multiplier_Survey.pdf}{A survey of the multiplier conjecture}, Des. Codes Cryptogr. 78 (2016), 221--236.
+\bibitem{gun} C. G\"unther, \href{https://digital.ub.uni-paderborn.de/hs/download/pdf/2982550}{Flat polynomials, low autocorrelation sequences, and difference sets}, Ph.D. thesis, Universit\"at Paderborn, 2018.
+\bibitem{kan} W. M. Kantor, \href{https://darkwing.uoregon.edu/~kantor/PAPERS/Classif2-TraSymDes.pdf}{Classification of 2-transitive symmetric designs}, Graphs Combin. 1 (1985), 165--166.
+\bibitem{lenstra} H. W. Lenstra Jr., \href{https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1990a/art.pdf}{Automorphisms of finite fields}, J. Number Theory 34 (1990), 33--40.
+\bibitem{moor} G. E. Moorhouse, \href{https://ericmoorhouse.org/pub/complex.pdf}{The 2-transitive complex Hadamard matrices}, preprint.
+\bibitem{mul} P. M\"uller, \href{https://arxiv.org/abs/math/0310200}{Permutation groups of prime degree, a quick proof of Burnside's theorem}, arXiv:math/0310200.
+\bibitem{nauty} B. D. McKay and A. Piperno, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{Practical graph isomorphism, II}, J. Symbolic Comput. 60 (2014), 94--112. Python interface \href{https://pypi.org/project/pynauty/2.8.8.1/}{pynauty 2.8.8.1}.
+\bibitem{thesis} P. \'O Cath\'ain, \href{https://maths.nuigalway.ie/~padraig/Docs/PadraigOCathainPhdThesis.pdf}{Automorphisms of pairwise combinatorial designs}, Ph.D. thesis, National University of Ireland, Galway, 2011.
+\bibitem{dbl} P. \'O Cath\'ain, \href{https://doi.org/10.1016/j.jcta.2012.02.011}{Difference sets and doubly transitive actions on Hadamard matrices}, J. Combin. Theory Ser. A 119 (2012), 1235--1249. \href{https://doras.dcu.ie/29113/1/NonaffineHadamard.pdf}{DCU copy with the numbering used here}.
+\bibitem{baumert} P. \'O Cath\'ain, \href{https://doi.org/10.37236/2277}{Inequivalence of difference sets: On a remark of Baumert}, Electron. J. Combin. 20 (2013), no.~1, P38.
+\bibitem{ocs} P. \'O Cath\'ain and R. M. Stafford, \href{https://doi.org/10.1007/s12095-010-0030-2}{On twin prime power Hadamard matrices}, Cryptogr. Commun. 2 (2010), 261--269. \href{https://maths.nuigalway.ie/~padraig/Docs/OCathainStafford.pdf}{Author manuscript with the numbering used here}.
+\bibitem{palfy} P. P. P\'alfy, \href{https://doi.org/10.1016/S0195-6698(87)80018-5}{Isomorphism problem for relational structures with a cyclic automorphism}, European J. Combin. 8 (1987), 35--43.
+\bibitem{transfer} E. Swartz, J. A. Davis, J. Polhill and K. W. Smith, \href{https://arxiv.org/abs/2407.18385}{Combinatorial transfer: a new method for constructing infinite families of nonabelian difference sets, partial difference sets, and relative difference sets}, arXiv:2407.18385.
+\end{thebibliography}
+\endgroup
+\end{document}

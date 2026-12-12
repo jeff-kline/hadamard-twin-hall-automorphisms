@@ -1,0 +1,18 @@
+Fano plane: 168 automorphisms, 8 subgroups of order 7
+Twin sizes 81 83 points 6723 3-part exponent bound 3
+Twin sizes 729 727 points 529983 3-part exponent bound 9
+Twin sizes 6561 6563 points 43059843 3-part exponent bound 3
+Other (0, 1, 2, 3, 4, 6, 7, 10, 12) multipliers 7
+  design, signed, row orbits: (889, 1778, 2)
+Singer (0, 1, 2, 3, 5, 6, 7, 10, 16) multipliers 7
+  design, signed, row orbits: (163849992929280, 5369036568306647040, 1)
+Other (0, 1, 2, 3, 5, 11, 12, 15, 16) multipliers 7
+  design, signed, row orbits: (889, 1778, 2)
+Other (0, 1, 3, 5, 8, 9, 12, 14, 15) multipliers 7
+  design, signed, row orbits: (889, 1778, 2)
+Hall (0, 1, 3, 6, 7, 9, 12, 13, 15) multipliers 21
+  design, signed, row orbits: (2667, 5334, 2)
+Paley (0, 2, 4, 6, 8, 10, 12, 14, 16) multipliers 63
+  design, signed, row orbits: (8001, 2048256, 1)
+All 48620 unions checked, 80 normalized sets.
+Six classes verified.

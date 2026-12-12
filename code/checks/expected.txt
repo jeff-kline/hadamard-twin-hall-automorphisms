@@ -1,0 +1,266 @@
+3 3 valid sets, one class
+7 14 valid sets, one class
+11 22 valid sets, one class
+19 38 valid sets, one class
+All 48620 unions checked, 80 normalized sets.
+Example A entry 14 = 16
+Example B entry 14 = 17
+Example C entry 14 = 20
+All 36 ordered comparisons at 127 agreed with the independent orbit search.
+3 binary Singer and Paley 6 192 OK
+7 binary Singer and Paley 168 21504 OK
+11 Paley on 11 points 660 190080 OK
+19 Paley 171 6840 OK
+23 Paley 253 12144 OK
+31 Paley 465 29760 OK
+43 Paley 903 79464 OK
+127 Paley 8001 2048256 OK
+31 binary Singer 9999360 20478689280 OK
+43 multiplier formula 301 602 OK
+127 multiplier formula 889 1778 OK
+127 binary Singer 163849992929280 5369036568306647040 OK
+127 multiplier formula 889 1778 OK
+127 multiplier formula 889 1778 OK
+127 multiplier formula 2667 5334 OK
+127 Paley 8001 2048256 OK
+All checks passed. Graphs skipped.
+Fano plane: 168 automorphisms, 8 subgroups of order 7
+Twin sizes 81 83 points 6723 3-part exponent bound 3
+Twin sizes 729 727 points 529983 3-part exponent bound 9
+Twin sizes 6561 6563 points 43059843 3-part exponent bound 3
+Other (0, 1, 2, 3, 4, 6, 7, 10, 12) multipliers 7
+Singer (0, 1, 2, 3, 5, 6, 7, 10, 16) multipliers 7
+Other (0, 1, 2, 3, 5, 11, 12, 15, 16) multipliers 7
+Other (0, 1, 3, 5, 8, 9, 12, 14, 15) multipliers 7
+Hall (0, 1, 3, 6, 7, 9, 12, 13, 15) multipliers 21
+Paley (0, 2, 4, 6, 8, 10, 12, 14, 16) multipliers 63
+All 48620 unions checked, 80 normalized sets.
+Six classes verified.
+GCD checks passed for q = 5, 7, 9, 11, 25, 27, 81.
+(7,9) nonnilpotent: 63 distinct permutations, all 63 blocks identical
+(25,27) nonnilpotent: 675 distinct permutations, all 675 blocks identical
+(25,27) nilpotent: 675 distinct permutations, all 675 blocks identical
+(27,29) nilpotent: 783 distinct permutations, all 783 blocks identical
+Comparison arithmetic passed for (81,83) and (727,729).
+{
+  "left": {
+    "p": 7,
+    "canonical": [
+      1,
+      2,
+      4
+    ],
+    "to_canonical": {
+      "a": 1,
+      "b": 1
+    },
+    "multipliers": [
+      1,
+      2,
+      4
+    ],
+    "multiplier_count": 3,
+    "order_rule": "binary Singer and Paley",
+    "design_order": 168,
+    "signed_order": 21504
+  },
+  "right": {
+    "p": 7,
+    "canonical": [
+      1,
+      2,
+      4
+    ],
+    "to_canonical": {
+      "a": 1,
+      "b": 0
+    },
+    "multipliers": [
+      1,
+      2,
+      4
+    ],
+    "multiplier_count": 3,
+    "order_rule": "binary Singer and Paley",
+    "design_order": 168,
+    "signed_order": 21504
+  },
+  "signed_equivalent": true,
+  "left_to_right": {
+    "a": 1,
+    "b": 1
+  }
+}
+{
+  "left": {
+    "p": 127,
+    "canonical": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      20,
+      24,
+      26,
+      27,
+      28,
+      30,
+      32,
+      33,
+      35,
+      40,
+      43,
+      45,
+      48,
+      51,
+      52,
+      53,
+      54,
+      56,
+      60,
+      63,
+      64,
+      65,
+      66,
+      67,
+      70,
+      71,
+      77,
+      80,
+      81,
+      85,
+      86,
+      89,
+      90,
+      95,
+      96,
+      97,
+      99,
+      102,
+      104,
+      106,
+      108,
+      111,
+      112,
+      113,
+      119,
+      120,
+      123,
+      125,
+      126
+    ],
+    "to_canonical": {
+      "a": 5,
+      "b": 0
+    },
+    "multipliers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "multiplier_count": 7,
+    "order_rule": "multiplier formula",
+    "design_order": 889,
+    "signed_order": 1778
+  },
+  "right": {
+    "p": 127,
+    "canonical": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16,
+      17,
+      18,
+      20,
+      22,
+      24,
+      26,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      40,
+      43,
+      44,
+      45,
+      48,
+      49,
+      52,
+      53,
+      55,
+      59,
+      62,
+      64,
+      65,
+      66,
+      68,
+      69,
+      70,
+      72,
+      79,
+      80,
+      81,
+      85,
+      86,
+      88,
+      90,
+      91,
+      93,
+      96,
+      98,
+      103,
+      104,
+      106,
+      109,
+      110,
+      115,
+      118,
+      121,
+      124
+    ],
+    "to_canonical": {
+      "a": 43,
+      "b": 0
+    },
+    "multipliers": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "multiplier_count": 7,
+    "order_rule": "multiplier formula",
+    "design_order": 889,
+    "signed_order": 1778
+  },
+  "signed_equivalent": false
+}

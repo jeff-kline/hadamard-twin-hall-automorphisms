@@ -1,0 +1,26 @@
+3 3 valid sets, one class
+7 14 valid sets, one class
+11 22 valid sets, one class
+19 38 valid sets, one class
+All 48620 unions checked, 80 normalized sets.
+Example A entry 14 = 16
+Example B entry 14 = 17
+Example C entry 14 = 20
+All 36 ordered comparisons at 127 agreed with the independent orbit search.
+3 binary Singer and Paley 6 192 OK
+7 binary Singer and Paley 168 21504 OK
+11 Paley on 11 points 660 190080 OK
+19 Paley 171 6840 OK
+23 Paley 253 12144 OK
+31 Paley 465 29760 OK
+43 Paley 903 79464 OK
+127 Paley 8001 2048256 OK
+31 binary Singer 9999360 20478689280 OK
+43 multiplier formula 301 602 OK
+127 multiplier formula 889 1778 OK
+127 binary Singer 163849992929280 5369036568306647040 OK
+127 multiplier formula 889 1778 OK
+127 multiplier formula 889 1778 OK
+127 multiplier formula 2667 5334 OK
+127 Paley 8001 2048256 OK
+All checks passed. Independent graphs checked.

@@ -1,0 +1,16 @@
+GCD checks passed for q = 5, 7, 9, 11, 25, 27, 81.
+(7,9) nonnilpotent: 63 distinct permutations, all 63 blocks identical
+(25,27) nonnilpotent: 675 distinct permutations, all 675 blocks identical
+(25,27) nilpotent: 675 distinct permutations, all 675 blocks identical
+(27,29) nilpotent: 783 distinct permutations, all 783 blocks identical
+Comparison arithmetic passed for (81,83) and (727,729).
+family parameter [generator] order design_group signed_group signed_row_orbits
+twin 3 16 20160 10321920 1
+twin 5 36 420 840 2
+twin 7 64 3024 6048 2
+twin 9 100 7920 15840 2
+twin 11 144 8580 17160 2
+Hall 31 3 32 9999360 20478689280 1
+Hall 43 3 44 301 602 2
+Hall 127 3 128 2667 5334 2
+Hall 223 3 224 8251 16502 2
