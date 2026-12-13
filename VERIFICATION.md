@@ -23,4 +23,4 @@ The December 12–13 candidate checks of the earlier draft used GNU Make 3.81, P
 
 On December 13 the restructured candidate, with the twin recognition theorem as Theorem 1, passed `make verify`, `make verify-graphs`, `make verify-inputs` (74 s) and `make verify-784` in the working tree with the same tools.
 
-The reading copy `paper/main.pdf` has SHA-256 `cc1f473a4d8132b50f4d88267d98ef01419a7f72aaf09da050ed9bb516bc2404`.
+The reading copy `paper/main.pdf` has SHA-256 `4376f955302de29bd2346c7bdbd133ead7a8fe13b14e1e7b3b75d55be9b6df33`.
