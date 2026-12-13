@@ -17,4 +17,4 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 12–13 candidate checks used GNU Make 3.81, Python 3.9.6 and pynauty 2.8.8.1, and pdfTeX 1.40.22 (TeX Live 2021). `make verify` took about 5 s and `make verify-graphs` about 23 s on one core; the three graph transcripts produced in the drafting workspace were reproduced byte for byte. Two builds of the PDF were byte-identical. A replay from a clean extraction of the candidate commit remains to be run. [Audit ledger](audit/LEDGER.md)
 
-The reading copy `paper/main.pdf` has SHA-256 `9ab8acc2ba4d8793d2767b22b4483a75f77aeae13ff814e85f7dba58d706a179`.
+The reading copy `paper/main.pdf` has SHA-256 `f5eb8359414d1da7f0dee753698a8b16428e2c26cd7daa984ea318fec75aba88`.

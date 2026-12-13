@@ -30,6 +30,8 @@ Reviews are process-separated AI reviews, not independent expert peer review. Fi
 
 Paper changes after the audits: Lemma 3 cites Ó Catháin–Stafford Lemma 8; the Carlitz–McConnel attribution; "two points on a common line parallel to the first or the second axis"; "so $x$ is even" for the Hall prime; the restatement of Problem 39 notes the source's $\mathbb F_p$; Moorhouse marked as an unpublished preprint where used; title page re-dated to 13 December 2026. No statement or proof changed. The README states the Moorhouse dependency.
 
+Added on 2026-12-13 at the author's request: a sentence at the end of "The idea of the proof" stating that, apart from the equivalence test in Theorem 8, the proofs depend on the classification of finite simple groups through Kantor (1985), Ito (via Ó Catháin 2012, Theorem 10) and Moorhouse, and that Moorhouse's paper is a preprint; the README sentence matches. Checked against the sources: Kantor states that his theorem is "a simple consequence of the classification of finite simple groups"; Moorhouse states that his result relies on the classification of finite 2-transitive groups and thereby on the classification of finite simple groups, and that Ito's 1979 proof used the list of 2-transitive groups then known, now known to be complete.
+
 ## Items from the candidate plan
 
 1. Author approval of the abstract and README introduction: approved on 2026-12-13 (the draft-11 abstract, verbatim as the README introduction). [Approved text](approved-prose-2026-12-13.md)
