@@ -1,7 +1,7 @@
 .PHONY: verify verify-graphs paper
 PYTHON ?= python3
 PDFLATEX ?= pdflatex
-export SOURCE_DATE_EPOCH = 1797076800
+export SOURCE_DATE_EPOCH = 1797163200
 export FORCE_SOURCE_DATE = 1
 export TZ = UTC
 

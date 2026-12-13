@@ -1,6 +1,6 @@
 # Prior work and credit
 
-Status: P1 PARTIAL. The searches in the [search log](P1-SEARCH-LOG.md) found no earlier statement of Theorems 1, 2, 9, Corollaries 10 and 11, or the signed form of Theorem 8. zbMATH, MathSciNet and Google Scholar were not searched, and the pre-publication rescan has not yet run. Novelty is qualified by the sources searched.
+Status: P1 PARTIAL. The searches in the [search log](P1-SEARCH-LOG.md), including the pre-publication rescan of 2026-12-13, found no earlier statement of Theorems 1, 2, 9, Corollaries 10 and 11, or the signed form of Theorem 8. Google Scholar was blocked, MathSciNet was not searched, and two Zenodo records were not accessible. Novelty is qualified by the sources searched.
 
 ## What was asked, and by whom
 
@@ -12,7 +12,7 @@ Status: P1 PARTIAL. The searches in the [search log](P1-SEARCH-LOG.md) found no 
 ## Results used and credited
 
 - Bugeaud, Mignotte and Siksek (2006), Lebesgue–Nagell classification, [doi:10.1112/S0010437X05001739](https://doi.org/10.1112/S0010437X05001739): gives the answer to Problem 38 (every admissible Hall field order above 31 is prime) with a short factorization. The paper presents this as a consequence, not as a new result.
-- Pálfy (1987), [doi:10.1016/S0195-6698(87)80018-5](https://doi.org/10.1016/S0195-6698(87)80018-5): isomorphism of cyclic relational structures of prime order. It gives the design half of Theorem 8. The signed statement, where an equivalence may move the border, uses Sylow conjugacy and the doubly transitive classifications.
+- Pálfy (1987), [doi:10.1016/S0195-6698(87)80018-5](https://doi.org/10.1016/S0195-6698(87)80018-5): isomorphism of cyclic relational structures of prime order. It gives the design-isomorphism statement at the start of Section 5. The signed statement, where an equivalence may move the border, uses Sylow conjugacy and the doubly transitive classifications.
 - Kantor's classification of 2-transitive symmetric designs, Moorhouse's classification of 2-transitive complex Hadamard matrices, Müller's prime-degree argument, Lenstra's theorem on maps of finite fields, Günther's account of Hall's sets, and the Second Multiplier Theorem are cited where used.
 - Crnković (2002, 2007) computed design groups at 43, 783 and 899 points; the paper's values agree.
 - Davis, Polhill, Smith and Swartz (2025) constructed the metacyclic difference sets compared in Corollary 10.

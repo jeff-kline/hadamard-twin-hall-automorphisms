@@ -43,3 +43,19 @@ GitHub code and repository search with `gh`, terms passed as separate arguments.
 - arXiv math.CO listings since 1 November 2026.
 - zbMATH and Google Scholar citing works for the three Ó Catháin anchors.
 - Semantic Scholar and OpenAlex citing works, refreshed.
+
+## 13 December 2026, pre-publication rescan (process-separated searcher)
+
+| Source | Query or method | Outcome |
+| --- | --- | --- |
+| OpenAlex | works citing the 2010, 2012, 2013 anchors | 9, 7, 3 works; none on the full groups |
+| Semantic Scholar Graph | citations of the three DOIs | Same sets plus duplicates and one false match |
+| OpenAlex text | twin prime power / sextic residue / Stanton–Sprott / regular subgroups / metacyclic queries | Noise or unrelated; one query NOT PERFORMED (rate limit) |
+| zbMATH Open API | control (2013 paper found); "twin prime power" automorphism; "sextic residue" Hadamard; Stanton Sprott; rf: citing works | Nothing on the full groups |
+| Google Scholar | cited-by for the 2013 paper | NOT PERFORMED (consent redirect) |
+| arXiv API | "twin prime power" (control hit), Stanton-Sprott, "sextic residue", "Hadamard difference set" automorphism, "signed automorphism", Baumert, au:Cathain math.CO, Polhill Swartz, metacyclic | Nothing overlapping |
+| Hexagon | RSS (last hours only); search twin prime, sextic, difference set, Hadamard automorphism, Hadamard (59), Paley | Nothing overlapping; "Singer", "Stanton" NOT PERFORMED |
+| aiXiv | Hadamard, difference set, automorphism group Hadamard, twin prime power, sextic residue, Stanton Sprott | Nothing overlapping (semantic, capped results) |
+| GitHub | control; Stafford twin hadamard automorphism; "twin prime power" "automorphism group"; "sextic residue" "automorphism group"; OCathain Problem 39; "Stanton-Sprott" automorphism; "Hall sextic" Hadamard; repo searches | Nothing overlapping |
+| arXiv 2612.09665 (root agent) | abstract | Multiplier-conjecture counterexamples; unrelated |
+| Zenodo 24768830, 24768977 (root agent) | API | NOT ACCESSED (HTTP 403) |

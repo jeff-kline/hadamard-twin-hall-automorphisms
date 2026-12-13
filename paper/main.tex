@@ -27,7 +27,7 @@
 
 \title{\vspace{-2.15em}\bfseries Automorphism groups of twin prime power\\and Hall sextic residue Hadamard matrices}
 \author{Jeffery Kline}
-\date{December 12, 2026\\[3pt]\small Version 0.1.0}
+\date{December 13, 2026\\[3pt]\small Version 0.1.0}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
@@ -91,14 +91,14 @@ Here $i$ and $j$ range modulo $a$ and $b$, respectively, and $(u,v)$ is arbitrar
 \end{theorem}
 
 \sub{Hall sextic residues}
-Problem~39 of~\cite{baumert} allows a prime power $q=p^\alpha=x^2+27>31$. In that notation the proposed formulas are
+Problem~39 of~\cite{baumert} allows a prime power $q=p^\alpha=x^2+27>31$. In that notation, writing $\F_q$ where the source has $\F_p$, the proposed formulas are
 \[
  \Aut(\Delta)=(\F_q,+)\rtimes C_{(q-1)/6},\qquad
  \mathcal A(H)\cong C_2\times\Aut(\Delta).
 \]
 In fact $q=p$. The answer to Problem~38 of~\cite{baumert} follows from the 2006 work of Bugeaud, Mignotte and Siksek~\cite[Theorem~1 and the table for $D=27$]{bms} and a factorization. For $\alpha\ge3$ their only solution is $(x,p,\alpha)=(0,3,3)$. For $\alpha=2$, the factors $p-|x|$ and $p+|x|$ of $27$ give $p=14$ or $6$, neither prime.
 
-Let $p=x^2+27$ be prime, so $p\equiv7\pmod{12}$. The sixth powers form the cyclic group $U=(\F_p^\times)^6$ of order $(p-1)/6$. Choose a primitive element $z$ with $3\in zU$. This is possible because $3$ lies in class $1$ or $5$ modulo six for any initial generator~\cite[p.~70, footnote~4]{gun}. Inverting the generator interchanges these classes. With this choice Hall's difference set in $(\F_p,+)$ is~\cite[Theorem~3.5.8]{gun}
+Let $p=x^2+27$ be prime, so $x$ is even and $p\equiv7\pmod{12}$. The sixth powers form the cyclic group $U=(\F_p^\times)^6$ of order $(p-1)/6$. Choose a primitive element $z$ with $3\in zU$. This is possible because $3$ lies in class $1$ or $5$ modulo six for any initial generator~\cite[p.~70, footnote~4]{gun}. Inverting the generator interchanges these classes. With this choice Hall's difference set in $(\F_p,+)$ is~\cite[Theorem~3.5.8]{gun}
 \[
  D=U\cup zU\cup z^3U .
 \]
@@ -127,7 +127,7 @@ Let $R$ be the image of $G$ on the row indices. We allow the map $G\to R$ to hav
 If $R$ is transitive it is doubly transitive. Otherwise both border indices are fixed and $\mathcal A(H)=\langle(-I,-I)\rangle\times\Aut(\Delta)$, with design automorphisms acting by permutations.
 \end{lemma}
 \begin{proof}
-The stabilizer of $\infty$ contains $T$, which is transitive on the other rows~\cite[Lemma~11]{ocs}. Thus if $R$ moves $\infty$ at all, it acts doubly transitively. Otherwise it fixes $\infty$. Inverting both finite labels takes $H$ to $H\tr$ because $B(-x,-u)=B(u,x)$. The border column is therefore fixed as well.
+The stabilizer of $\infty$ contains $T$, which is transitive on the other rows~\cite[Lemma~8]{ocs}. Thus if $R$ moves $\infty$ at all, it acts doubly transitively. Otherwise it fixes $\infty$. Inverting both finite labels takes $H$ to $H\tr$ because $B(-x,-u)=B(u,x)$. The border column is therefore fixed as well.
 
 Each entry in the border row is positive, so every column sign must equal the sign of that row. The border column gives the same conclusion for the row signs. Removing the common sign leaves permutations that preserve incidence. Conversely, every design automorphism extends to $H$ by fixing the border.
 \end{proof}
@@ -170,7 +170,7 @@ The maps in the theorem already give a subgroup of $\Aut(\Delta)$. To find a par
 
 Each orbit of the full group is a union of some of these four orbits. Reversing an ordered pair preserves each axis and interchanges $P$ and $N$ because $q$ and $r$ are opposite modulo four. Thus any orbit containing an axis and part of $P$ or $N$ contains both $P$ and $N$. The other axis must then remain separate, since the action is not doubly transitive.
 
-If the two axes merged, the same argument would make $X\cup Y$ an orbit by itself. But in the graph with edge set $X\cup Y$, adjacent points along the two axes have $q-2$ and $r-2$ common neighbors, respectively. This count distinguishes the axes. Hence at least one axis is invariant. Adding the diagonal to that relation gives a partition into parallel lines, which we call fibers.
+If the two axes merged, the same argument would make $X\cup Y$ an orbit by itself. But in the graph with edge set $X\cup Y$, two points on a common line parallel to the first or the second axis have $q-2$ and $r-2$ common neighbors, respectively. This count distinguishes the axes. Hence at least one axis is invariant. Adding the diagonal to that relation gives a partition into parallel lines, which we call fibers.
 
 \sub{Matching point fibers to block fibers}
 Write a point as $(i,x)$ and a block label as $(j,u)$. The outer indices $i,j$ lie in $\F_s$ and name the fibers. The inner coordinates $x,u$ lie in $\F_m$, where $\{s,m\}=\{q,r\}$. A block with label $(j,u)$ singles out point fiber $j$ by its intersection size. The intersection with fiber $i$ has size
@@ -213,7 +213,7 @@ Fix $i,x,u$ and sum over $j\ne i$. Both outer character sums vanish, leaving $\o
  =
  \frac{\chi_s(i-j)}{\chi_s(\pi(i)-\pi(j))}.
 \]
-The sides depend on disjoint pairs of variables, so both equal a constant in $\{1,-1\}$. Multiply each output by a scalar of that character. Both permutations now preserve the quadratic character of differences. By Carlitz's theorem~\cite[Theorem~1]{lenstra}, each original map is a field automorphism followed by scaling and translation. The common constant says that the two scalars have the same character.
+The sides depend on disjoint pairs of variables, so both equal a constant in $\{1,-1\}$. Multiply each output by a scalar of that character. Both permutations now preserve the quadratic character of differences. By the theorem of Carlitz and McConnel~\cite[Theorem~1]{lenstra}, each original map is a field automorphism followed by scaling and translation. The common constant says that the two scalars have the same character.
 
 \sub{Multipliers and the group order}
 Every multiplier fixes zero and induces a design automorphism. Conversely, the maps just found that fix zero are additive and preserve $D$. There are $(q-1)(r-1)/2$ pairs of scalars of equal character. Each coordinate map determines its translation and scalar by its values at zero and one, and then determines the field automorphism. We have $qr$ choices of translation and $ab$ choices of field automorphisms. Including the two common signs from Lemma~\ref{red} gives the stated order.
@@ -286,7 +286,7 @@ If $p>11$ and $D$ is equivalent to neither a Paley nor a binary Singer set, then
 \begin{proof}
 A signed equivalence conjugates the simultaneous translations into the target signed group. Both this image and the target translations are Sylow $p$-subgroups. Indeed, the kernel on row indices is a $2$-group by the proof of Lemma~\ref{lift}, and $p$ divides $(p+1)!$ only once. Compose with a target automorphism to make the two translation groups coincide. The equivalence now matches their unique fixed indices on both sides, so all signs agree. The point permutation conjugates translation by one to translation by some $a\ne0$, hence has the form $x\mapsto ax+c$. Its image of $D$ is a block of the target design. This gives $D'=aD+b$. Conversely, the point map $x\mapsto ax+b$ and the block map $u\mapsto au$ give the required equivalence.
 
-For the group formulas, suppose the row action is transitive, hence doubly transitive. In the non-affine case the order is neither $12$ nor $36$, so the matrix is Paley by~\cite[Corollary~24]{dbl}. In the affine case $p+1=2^e$ with $e$ an odd prime, since $p>11$ is prime. The affine case of Moorhouse's classification~\cite[Theorem~1.2 and Section~5]{moor} then gives a Sylvester matrix. Indeed, the other affine family in that classification has square order. The Sylvester matrix is the bordered binary Singer design, obtained by labelling the nonzero vectors and hyperplanes by powers of a primitive field element and using the trace pairing. Any complex row and column scalings between real sign matrices reduce to signs by cancelling a common phase. In either case the first assertion forces the corresponding difference-set equivalence. This contradicts the hypotheses. The row action is therefore intransitive, and the last paragraph of the proof of Proposition~\ref{gap} gives both formulas.
+For the group formulas, suppose the row action is transitive, hence doubly transitive. In the non-affine case the order is neither $12$ nor $36$, so the matrix is Paley by~\cite[Corollary~24]{dbl}. In the affine case $p+1=2^e$ with $e$ an odd prime, since $p>11$ is prime. The affine case of Moorhouse's classification~\cite[Theorem~1.2 and Section~5]{moor}, an unpublished preprint, then gives a Sylvester matrix. Indeed, the other affine family in that classification has square order. The Sylvester matrix is the bordered binary Singer design, obtained by labelling the nonzero vectors and hyperplanes by powers of a primitive field element and using the trace pairing. Any complex row and column scalings between real sign matrices reduce to signs by cancelling a common phase. In either case the first assertion forces the corresponding difference-set equivalence. This contradicts the hypotheses. The row action is therefore intransitive, and the last paragraph of the proof of Proposition~\ref{gap} gives both formulas.
 \end{proof}
 
 \newpage
