@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
-title: "Twin Hadamard matrices determine their factors, and the automorphism groups of the twin prime power and Hall sextic residue matrices"
+title: "Twin Hadamard matrices determine their factors"
 type: software
 version: "0.1.0"
 repository-code: "https://github.com/jeff-kline/hadamard-twin-hall-automorphisms"

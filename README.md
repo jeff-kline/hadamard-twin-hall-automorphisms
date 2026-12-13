@@ -1,14 +1,14 @@
-# Twin Hadamard matrices determine their factors, and the automorphism groups of the twin prime power and Hall sextic residue matrices
+# Twin Hadamard matrices determine their factors
 
 Jeffery Kline
 
 **Status.** Local release candidate for version 0.1.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
 
-A conference graph and a doubly regular tournament whose orders differ by two combine into a Hadamard matrix, generalizing the twin prime power construction of Stanton and Sprott. We show that, except at order 16, this twin Hadamard matrix determines both inputs. Two such matrices are equivalent under signed row and column permutations exactly when their inputs are isomorphic, after complementing the graph and reversing the tournament together if necessary, and every signed symmetry comes from such a pair of isomorphisms. The proof finds the product structure from sums of products of four rows and does not depend on the classification of finite simple groups. At order 784 the published catalogues give 14814 inequivalent twin Hadamard matrices.
+A conference graph and a doubly regular tournament whose orders differ by two combine into a Hadamard matrix, generalizing the twin prime power construction of Stanton and Sprott. We show that, except at order 16, this twin Hadamard matrix determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows and does not depend on the classification of finite simple groups. At order 784 the published catalogues give 14814 inequivalent twin Hadamard matrices.
 
-For the Paley inputs from twin prime powers $q$ and $q+2$, this determines the full signed automorphism groups of the twin prime power Hadamard matrices and their designs, proving the formula conjectured by Ó Catháin and Stafford for $q>3$. We also determine both groups for Hall's sextic residue difference sets on $p>31$ points. These results answer Problems 39 and 41 of Ó Catháin. For twin designs we decide which nonabelian groups can develop the same design. For twin primes the translations are the only possibility.
+For twin prime powers $q$ and $q+2$ with $q>3$, this determines the full automorphism groups of the twin prime power Hadamard matrices and designs, proving a conjecture of Ó Catháin and Stafford. We also determine both groups for Hall's sextic residue difference sets on $p>31$ points. Together these answer Problems 39 and 41 of Ó Catháin. We decide which nonabelian groups can develop a twin design.
 
-For Hadamard difference sets in a group of prime order $p$, the bordered matrices are signed equivalent exactly when a scaling and a translation carry one set to the other, so $p-1$ scalings decide equivalence. For $p>11$, outside the Paley and binary Singer classes, the multipliers determine both full groups. Finally, the Singer, Paley, twin and Hall families have no coincidences among their designs or matrices beyond those among their difference sets, which answers Ó Catháin's closing question.
+For Hadamard difference sets in a group of prime order $p$, the bordered matrices are signed equivalent exactly when a scaling and a translation carry one set to the other, so $p-1$ scalings decide equivalence. Finally, the Singer, Paley, twin and Hall families have no coincidences among their designs or matrices beyond those among their difference sets, answering Ó Catháin's closing question.
 
 ## What is new
 
