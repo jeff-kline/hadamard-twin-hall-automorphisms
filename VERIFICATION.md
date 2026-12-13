@@ -21,6 +21,6 @@ The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 
 
 The December 12–13 candidate checks of the earlier draft used GNU Make 3.81, Python 3.9.6 and pynauty 2.8.8.1, and pdfTeX 1.40.22 (TeX Live 2021). `make verify` took about 5 s and `make verify-graphs` about 23 s on one core; the three graph transcripts produced in the drafting workspace were reproduced byte for byte. Two builds of the PDF were byte-identical. [Audit ledger](audit/LEDGER.md)
 
-On December 13 the restructured candidate, with the twin recognition theorem as Theorem 1, passed `make verify`, `make verify-graphs`, `make verify-inputs` (74 s) and `make verify-784` in the working tree with the same tools.
+On December 13 the restructured candidate, with the twin recognition theorem as Theorem 1, passed `make verify`, `make verify-graphs`, `make verify-inputs` (74 s) and `make verify-784` in the working tree with the same tools. A replay from a clean extraction (`git archive`) of commit 4530d30 built the PDF on the first run, byte-identical to the reading copy below, and all four targets printed MATCH.
 
 The reading copy `paper/main.pdf` has SHA-256 `20c378cdd477da158edbf16462e21197d961af352280c82c49e8e63b9d7e4fd3`.
