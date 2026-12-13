@@ -1,4 +1,4 @@
-.PHONY: verify verify-graphs paper
+.PHONY: verify verify-graphs verify-inputs verify-784 paper
 PYTHON ?= python3
 PDFLATEX ?= pdflatex
 export SOURCE_DATE_EPOCH = 1797163200
@@ -28,6 +28,26 @@ verify-graphs:
 	@$(PYTHON) code/verify-regular-groups.py --graphs > build/regular-graphs.txt
 	@diff -u code/checks/regular-graphs.txt build/regular-graphs.txt
 	@echo 'regular-graphs MATCH'
+
+# About 75 seconds on one core; needs pynauty 2.8.8.1. Uniqueness of the
+# inputs used for s <= 12 in Theorem 1.
+verify-inputs:
+	@mkdir -p build
+	@$(PYTHON) code/verify-small-inputs.py > build/small-inputs.txt
+	@diff -u code/checks/small-inputs.txt build/small-inputs.txt
+	@echo 'small-inputs MATCH'
+
+# A few seconds; needs pynauty 2.8.8.1 and network access. Downloads
+# Brendan McKay's two catalogue files (not redistributed here) and checks
+# their SHA-256 values before counting the matrices of order 784.
+CATALOGUE = https://users.cecs.anu.edu.au/~bdm/data
+verify-784:
+	@mkdir -p build/catalogues
+	@curl -fsSL $(CATALOGUE)/sr291467.g6 -o build/catalogues/sr291467.g6
+	@curl -fsSL $(CATALOGUE)/drtourn27.txt -o build/catalogues/drtourn27.txt
+	@$(PYTHON) code/verify-784.py build/catalogues/sr291467.g6 build/catalogues/drtourn27.txt > build/784.txt
+	@diff -u code/checks/784.txt build/784.txt
+	@echo '784 MATCH'
 
 paper:
 	@mkdir -p build

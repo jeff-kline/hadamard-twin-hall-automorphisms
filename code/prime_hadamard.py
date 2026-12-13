@@ -1,7 +1,7 @@
 """Compare prime-order Hadamard difference sets. Python 3.9+, standard library.
 Usage: python3 prime_hadamard.py 7 0,1,3 2,4,1
 A set may instead be @path/to/residues.txt (commas or whitespace).
-The input is a difference set, not an arbitrary matrix. See Theorem 8 of the paper.
+The input is a difference set, not an arbitrary matrix. See Theorem 10 of the paper.
 """
 import argparse
 import json

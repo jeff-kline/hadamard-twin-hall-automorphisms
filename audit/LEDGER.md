@@ -39,3 +39,17 @@ Added on 2026-12-13 at the author's request: a sentence at the end of "The idea 
 3. Claims-consistency audit of README, abstract, introduction and this record.
 4. Citation audit: theorem and page numbers in the cited sources, in particular Conjecture 1 of Ó Catháin–Stafford (scope $q>3$), Problems 38, 39 and 41 and the closing remark of Ó Catháin 2013, Corollary 24 of the DCU copy of Ó Catháin 2012, Theorems 4.6 and 5.3 of Davis, Polhill, Smith and Swartz.
 5. Replay from a clean extraction of the candidate commit.
+
+## Restructure around the recognition theorem, 13 December 2026
+
+The author asked to incorporate the twin recognition theorem, proposed in a three-page note (`reviews/twin-recognition-2026-12-13/`), and to restructure the paper for the best content and messaging, keeping the repository private and making one release.
+
+| Step | Outcome | Record |
+| --- | --- | --- |
+| Fresh referee read of the earlier draft (frontier tier, cold) | No error; recommended leading with the twin coordinate recovery, a precise dependency sentence, Problem 38 credit to Bugeaud–Mignotte–Siksek, Bays–Lambossy and Kantor 1969 credit, the simplified regular-subgroup test, examples A–C defined, and generalizing to the Stanton–Sprott construction | conversation record |
+| Cold two-stage audit of the recognition proof (frontier tier) | PROVED as written; two wording suggestions applied | [report](reports/recognition-proof-audit-2026-12-13.md) |
+| Targeted prior-work search (Sonnet tier) | Construction credited to Stanton–Sprott and Davis–Polhill–Smith–Swartz Theorem 5.3; no recognition result found | [report](reports/recognition-prior-art-2026-12-13.md) |
+| Root-agent computations | Small inputs unique at 5, 7, 9, 11, 13 (exhaustive, 74 s); 41/1 graphs and 722/26 tournaments, count 14814 at order 784; simplified regular-subgroup test checked for all 8244 twin prime power pairs below $10^6$ (eight with a nonabelian regular subgroup) | `make verify-inputs`, `make verify-784`, `make verify` |
+| Cold read of the integrated sections (frontier tier) | No error; one gap (the $\lvert G'\rvert=\lvert G\rvert-2$ case of the Davis–Polhill–Smith–Swartz formula) and three wording points, all fixed | [report](reports/integration-read-2026-12-13.md) |
+
+Paper changes: new title; new abstract and introduction (to be approved by the author); Section 2 proves Theorem 1 (twin Hadamard matrices determine their factors) and counts the matrices at order 784; Section 3 derives the twin prime power theorem (now Theorem 2) from Theorem 1 and Carlitz–McConnel, replacing the earlier coordinate-recovery proof and its use of Kantor's and Ito's classifications for twins; Lemmas on doubly transitive actions moved to Section 4 for Hall and prime order; Theorem 11 gains the simplified test $p\mid ab$, $\ell\mid ab$ or $\ell=3$ and the twin-prime consequence; Section 7.2 compares the Davis–Polhill–Smith–Swartz examples with one another via Theorem 1; Problem 38 credited as settled earlier; Bays–Lambossy and Kantor 1969 cited; examples A–C defined by doubling-orbit representatives; the dependency sentence states which results use which classification. The cyclic equivalence note (`reviews/twin-hall-cyclic-2026-12-13/`) was reviewed and kept out of this paper, as better suited to a separate note.

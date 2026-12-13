@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
-title: "Automorphism groups of twin prime power and Hall sextic residue Hadamard matrices"
+title: "Twin Hadamard matrices determine their factors, and the automorphism groups of the twin prime power and Hall sextic residue matrices"
 type: software
 version: "0.1.0"
 repository-code: "https://github.com/jeff-kline/hadamard-twin-hall-automorphisms"
@@ -14,4 +14,6 @@ keywords:
   - automorphism groups
   - symmetric designs
   - twin prime powers
+  - conference graphs
+  - doubly regular tournaments
   - Hall sextic residues

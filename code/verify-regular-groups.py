@@ -3,7 +3,9 @@
 python3 verify-regular-groups.py             # regular actions, standard library
 python3 verify-regular-groups.py --graphs    # also count graph automorphisms
 Use Python 3.9+ with assertions enabled. The additional graph checks need
-pynauty 2.8.8.1. No computation is used as a proof in the paper.
+pynauty 2.8.8.1. The twin signed group orders at (5,7), (7,9), (9,11) and
+(11,13) from --graphs enter the proof of Theorem 1 for s <= 12; no other
+computation here is used as a proof in the paper.
 """
 import argparse
 from itertools import product
@@ -112,6 +114,47 @@ def action(q,kind):
     print(f"({q},{r}) {kind}: {n} distinct permutations, all {n} blocks identical")
 
 
+def prime_powers(limit):
+    """Map each prime power n <= limit to (p, e) with n = p^e."""
+    sieve = bytearray([1]) * (limit + 1)
+    sieve[0] = sieve[1] = 0
+    out = {}
+    for p in range(2, limit + 1):
+        if sieve[p]:
+            sieve[p * p::p] = bytearray(len(sieve[p * p::p]))
+            n, e = p, 1
+            while n <= limit:
+                out[n] = (p, e)
+                n *= p
+                e += 1
+    return out
+
+
+def check_twin_pairs(limit=10**6):
+    """Theorem 11: the simplified tests agree with the gcd form, and list the
+    twin prime power pairs below the limit with a nonabelian regular group."""
+    pp = prime_powers(limit + 2)
+    hits, total = [], 0
+    for q in range(5, limit, 2):
+        a, b = pp.get(q), pp.get(q + 2)
+        if not a or not b:
+            continue
+        total += 1
+        (p, ea), (l, eb), r = a, b, q + 2
+        gcd_form = gcd(q * r, ea * eb * (q - 1) * (r - 1)) > 1
+        simple = (ea * eb) % p == 0 or (ea * eb) % l == 0 or l == 3
+        assert gcd_form == simple, (q, r)
+        nonnil = eb % p == 0 or (r - 1) % p == 0 or ea % l == 0 or (q - 1) % l == 0
+        assert nonnil == (eb % p == 0 or ea % l == 0 or l == 3), (q, r)
+        if simple:
+            hits.append((q, r))
+    assert total == 8244, total
+    assert hits == [(7, 9), (25, 27), (27, 29), (79, 81), (241, 243), (727, 729),
+                    (19681, 19683), (823541, 823543)], hits
+    print(f"Twin prime power pairs with 3 < q < {limit}: {total}; "
+          f"nonabelian regular groups at {len(hits)}: " + ", ".join(map(str, hits)))
+
+
 def check_developments():
     for q,expected in [(5,1),(7,3),(9,1),(11,1),(25,9),(27,3),(81,1)]:
         r = q+2
@@ -120,6 +163,7 @@ def check_developments():
         g = gcd(q*r,a*b*(q-1)*(r-1))
         assert g==expected, (q,g,expected)
     print("GCD checks passed for q = 5, 7, 9, 11, 25, 27, 81.")
+    check_twin_pairs()
     for q in (7,25):
         action(q,"nonnilpotent")
     for q in (25,27):

@@ -1,0 +1,5 @@
+m=5 conference graphs: 2 matrices with row 0 fixed, 1 class (Paley)
+m=7 doubly regular tournaments: 12 matrices with row 0 fixed, 1 class (Paley)
+m=9 conference graphs: 72 matrices with row 0 fixed, 1 class
+m=11 doubly regular tournaments: 2880 matrices with row 0 fixed, 1 class (Paley)
+m=13 conference graphs: 86400 matrices with row 0 fixed, 1 class (Paley)

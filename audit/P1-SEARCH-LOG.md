@@ -59,3 +59,20 @@ GitHub code and repository search with `gh`, terms passed as separate arguments.
 | GitHub | control; Stafford twin hadamard automorphism; "twin prime power" "automorphism group"; "sextic residue" "automorphism group"; OCathain Problem 39; "Stanton-Sprott" automorphism; "Hall sextic" Hadamard; repo searches | Nothing overlapping |
 | arXiv 2612.09665 (root agent) | abstract | Multiplier-conjecture counterexamples; unrelated |
 | Zenodo 24768830, 24768977 (root agent) | API | NOT ACCESSED (HTTP 403) |
+
+## 13 December 2026, targeted search for the twin recognition theorem (process-separated searcher)
+
+| Source | Query or method | Outcome |
+| --- | --- | --- |
+| arXiv full text | Davis–Polhill–Smith–Swartz 2307.15648 Theorem 5.3; combinatorial transfer 2407.18385 | Group-ring form of the construction (credited); no equivalence or automorphism statement; no twin construction in 2407.18385 |
+| Ó Catháin thesis (Galway PDF) | Definition 5.2, Problem 6.18 | Field case only; groups stated as undescribed |
+| Web search | generalized twin / conference graph / doubly regular tournament / Kronecker / Stanton–Sprott / Whiteman / Ionin–Kharaghani | Bibliographic data only; nothing matching |
+| arXiv API | "twin prime powers" AND Hadamard (control: 2 hits); "doubly regular tournament" AND conference; Stanton AND Sprott; "twin prime power" AND automorphism; others | Real zero-hit queries apart from unrelated papers |
+| GitHub | controls passed (`hadamard-twin-hall`; `CirculantHadamard --owner openai`); repos and code for "twin prime power" hadamard, "doubly regular tournament", "conference matrix" "skew hadamard", "Stanton Sprott", "conference graph" "doubly regular tournament" | Nothing resembling the theorem |
+| Zenodo API | phrase and bag-of-words queries | Inconclusive (noise) |
+| Hexagon RSS | latest 50 items, keyword grep | Nothing; older items NOT PERFORMED |
+| aiXiv | search page | Weak coverage; effectively NOT PERFORMED |
+| Brouwer table, McKay pages, distance-regular graphs page | catalogue counts | 41 graphs (complete, one self-complementary), 722 tournaments; recomputed by the root agent |
+| Books and older papers | Seberry–Wallis 1972, Baumert 1971, Gruner 1939, Whiteman 1962, Ionin–Kharaghani, Ding–Wang–Xiang, BMS 1981 | NOT PERFORMED (not accessible) |
+
+[Report](reports/recognition-prior-art-2026-12-13.md)

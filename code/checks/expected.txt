@@ -37,6 +37,7 @@ Paley (0, 2, 4, 6, 8, 10, 12, 14, 16) multipliers 63
 All 48620 unions checked, 80 normalized sets.
 Six classes verified.
 GCD checks passed for q = 5, 7, 9, 11, 25, 27, 81.
+Twin prime power pairs with 3 < q < 1000000: 8244; nonabelian regular groups at 8: (7, 9), (25, 27), (27, 29), (79, 81), (241, 243), (727, 729), (19681, 19683), (823541, 823543)
 (7,9) nonnilpotent: 63 distinct permutations, all 63 blocks identical
 (25,27) nonnilpotent: 675 distinct permutations, all 675 blocks identical
 (25,27) nilpotent: 675 distinct permutations, all 675 blocks identical

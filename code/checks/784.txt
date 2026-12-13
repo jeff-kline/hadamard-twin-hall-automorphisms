@@ -1,0 +1,3 @@
+conference graphs on 29 vertices: 41 self-complementary: 1
+doubly regular tournaments on 27 vertices: 722 self-converse: 26
+twin Hadamard matrices of order 784 up to signed equivalence: 14814
