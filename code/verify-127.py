@@ -1,4 +1,4 @@
-"""Checks for Section 8.3 of the paper. Run with Python 3.9+ and assertions enabled.
+"""Checks for Sections 1, 7.2 and 8.3 of the paper. Run with Python 3.9+ and assertions enabled.
 python3 verify-127.py            # standard library only
 python3 verify-127.py --graphs   # also needs pynauty 2.8.8.1
 

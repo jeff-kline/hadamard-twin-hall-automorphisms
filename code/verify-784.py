@@ -1,4 +1,4 @@
-"""Count of twin Hadamard matrices of order 784 (Section 3.2 of the paper).
+"""Count of twin Hadamard matrices of order 784 (Section 2.5 of the paper).
 
 Run with Python 3.9+ and pynauty 2.8.8.1:
 
