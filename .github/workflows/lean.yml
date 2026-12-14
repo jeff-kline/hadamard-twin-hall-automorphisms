@@ -42,7 +42,12 @@ jobs:
           if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' TwinHad.lean TwinHad; then
             echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
           fi
-          if grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt | grep -q .; then
+          # Every line must be "does not depend on any axioms" or list only a subset of the three standard axioms.
+          if awk '/does not depend on any axioms/ {next}
+                  /depends on axioms: \[/ { s=$0; sub(/.*depends on axioms: \[/, "", s); sub(/\].*/, "", s);
+                    n=split(s, a, /, */); for (i=1;i<=n;i++) if (a[i]!="propext" && a[i]!="Classical.choice" && a[i]!="Quot.sound") bad=1; next }
+                  NF {bad=1}
+                  END {exit bad?0:1}' axioms.txt; then
             echo "non-standard axiom output (sorryAx expected while ALLOW_SORRY is present)"; if [ $strict = 1 ]; then exit 1; fi
           fi
           if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
