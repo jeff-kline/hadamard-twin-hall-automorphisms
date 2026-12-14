@@ -14,4 +14,5 @@ import TwinHad.RectAux
 import TwinHad.Hadamard
 import TwinHad.Statements
 import TwinHad.Instance
+import TwinHad.Recover
 import TwinHad.Theorems

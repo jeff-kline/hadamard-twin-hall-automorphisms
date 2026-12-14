@@ -33,3 +33,6 @@ import TwinHad
 #print axioms TwinHad.tournament4
 #print axioms TwinHad.border_not_marked_aux
 #print axioms TwinHad.finite_marked_aux
+#print axioms TwinHad.recover_rows
+#print axioms TwinHad.recognition_aux
+#print axioms TwinHad.equiv_iff
