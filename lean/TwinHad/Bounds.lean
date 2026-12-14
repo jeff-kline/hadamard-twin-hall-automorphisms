@@ -102,13 +102,15 @@ theorem abs_SF_le (hC : IsTwinFactor C) (Rf : Finset (I × X)) (k : I) :
     |SF C Rf k| ≤ (Fintype.card X : ℤ) - (Rf.image Prod.snd).card := by
   unfold SF
   exact abs_sum_compl_le_card (fun z => ∏ a ∈ Rf.filter (fun a => ¬ a.1 = k), C a.2 z)
-    (fun z => abs_prod_le_one' _ (fun a => C a.2 z) (fun a => hC.abs_le_one _ _)) _
+    (fun z => abs_prod_le_one' (Rf.filter (fun a => ¬ a.1 = k)) (fun a => C a.2 z)
+      (fun a => hC.abs_le_one _ _)) (Rf.image Prod.snd)
 
 theorem abs_SS_le (hA : IsTwinFactor A) (Rf : Finset (I × X)) (z : X) :
     |SS A Rf z| ≤ (Fintype.card I : ℤ) - (Rf.image Prod.fst).card := by
   unfold SS
   exact abs_sum_compl_le_card (fun k => ∏ a ∈ Rf.filter (fun a => ¬ a.2 = z), A a.1 k)
-    (fun k => abs_prod_le_one' _ (fun a => A a.1 k) (fun a => hA.abs_le_one _ _)) _
+    (fun k => abs_prod_le_one' (Rf.filter (fun a => ¬ a.2 = z)) (fun a => A a.1 k)
+      (fun a => hA.abs_le_one _ _)) (Rf.image Prod.fst)
 
 theorem abs_Sfst_le (hA : IsTwinFactor A) (Rf : Finset (I × X)) :
     |Sfst A C Rf| ≤ ∑ k ∈ Rf.image Prod.fst, |SF C Rf k| := by
