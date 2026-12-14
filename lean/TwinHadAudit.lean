@@ -22,3 +22,14 @@ import TwinHad
 #print axioms TwinHad.IsTwinFactor.four_row
 #print axioms TwinHad.IsTwinFactor.abs_sum_compl_gram
 #print axioms TwinHad.paley17_symm
+#print axioms TwinHad.bound4
+#print axioms TwinHad.bound3
+#print axioms TwinHad.case4a
+#print axioms TwinHad.case4b
+#print axioms TwinHad.case5
+#print axioms TwinHad.strips_three
+#print axioms TwinHad.explicit_pairs
+#print axioms TwinHad.corner4a
+#print axioms TwinHad.tournament4
+#print axioms TwinHad.border_not_marked_aux
+#print axioms TwinHad.finite_marked_aux

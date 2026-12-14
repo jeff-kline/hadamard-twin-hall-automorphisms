@@ -3,8 +3,9 @@ import TwinHad.Pair
 import TwinHad.Hadamard
 import TwinHad.RectAux
 import TwinHad.Rook
+import TwinHad.Exclude
 
-/-! Pinned statements 1-10 (R-01: all bodies `sorry`). -/
+/-! Pinned statements 1-10. -/
 
 namespace TwinHad
 
@@ -171,8 +172,8 @@ theorem rect_value {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
 theorem border_not_marked {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
     (hs : 14 ≤ s) (hp : IsTwinPair s A C) (R : Finset (Option (I × X)))
     (hR : R.card = 4) (hb : none ∈ R) :
-    |rowProdSum (twinH A C) R| ≠ (s : ℤ) ^ 2 - 4 * s := by
-  sorry
+    |rowProdSum (twinH A C) R| ≠ (s : ℤ) ^ 2 - 4 * s :=
+  border_not_marked_aux hs hp R hR hb
 
 /-- Pinned 9. For `s ≥ 14` a marked quadruple of finite rows is a rectangle or lies on a line. -/
 theorem finite_marked {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
@@ -182,8 +183,8 @@ theorem finite_marked {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
     (∃ i j x y, i ≠ j ∧ x ≠ y ∧
         R = {some (i, x), some (i, y), some (j, x), some (j, y)}) ∨
       (∃ i, ∀ a ∈ R, ∃ x, a = some (i, x)) ∨
-      (∃ x, ∀ a ∈ R, ∃ i, a = some (i, x)) := by
-  sorry
+      (∃ x, ∀ a ∈ R, ∃ i, a = some (i, x)) :=
+  finite_marked_aux hs hp R hR hb hm
 
 end Four
 

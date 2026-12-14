@@ -3,6 +3,12 @@ import TwinHad.Defs
 import TwinHad.Pair
 import TwinHad.Factor
 import TwinHad.Columns
+import TwinHad.OddSet
+import TwinHad.Bounds
+import TwinHad.CasePairs
+import TwinHad.Case5
+import TwinHad.Case3
+import TwinHad.Exclude
 import TwinHad.Rook
 import TwinHad.RectAux
 import TwinHad.Hadamard
