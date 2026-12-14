@@ -230,7 +230,7 @@ theorem recover_rows (hs : 14 ≤ s) (hp : IsTwinPair s A C) (hp' : IsTwinPair s
       exact Option.some_ne_none p this
     · exact ⟨q, rfl⟩
   obtain ⟨σf, hσf⟩ : ∃ σf : I × X ≃ I' × X', ∀ p, E.σ (some p) = some (σf p) :=
-    ⟨Equiv.removeNone E.σ, fun p => (Equiv.removeNone_some (hex p)).symm⟩
+    ⟨Equiv.removeNone E.σ, fun p => (Equiv.removeNone_some E.σ (hex p)).symm⟩
   have hadj : ∀ p q : I × X, rookAdj p q → rookAdj (σf p) (σf q) := by
     intro p q hpq
     obtain ⟨R1, R2, hne, ⟨hc1, hm1⟩, ⟨hc2, hm2⟩, h1p, h1q, h2p, h2q⟩ := adj_two_marked hs hp hpq
@@ -294,7 +294,7 @@ theorem sign_lem2 {e a c c'' : ℤ} (he : e = 1 ∨ e = -1) (ha : a = 1 ∨ a = 
     rcases hc'' with rfl | rfl <;> omega
 
 /-- Step 7: the global sign `ε`. -/
-theorem eps_exists (hp : IsTwinPair s A C) (hp' : IsTwinPair s A' C') (f : I ≃ I') (g : X ≃ X')
+theorem eps_exists (hs : 14 ≤ s) (hp : IsTwinPair s A C) (hp' : IsTwinPair s A' C') (f : I ≃ I') (g : X ≃ X')
     (key : ∀ i j x y, i ≠ j → x ≠ y → A' (f i) (f j) * C' (g x) (g y) = A i j * C x y) :
     ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ (∀ i j, A' (f i) (f j) = ε * A i j) ∧
       (∀ x y, C' (g x) (g y) = ε * C x y) := by
@@ -397,7 +397,7 @@ theorem recognition_aux (hs : 14 ≤ s) (hp : IsTwinPair s A C) (hp' : IsTwinPai
     have h := hent' i x j y
     rw [core_off' (g.injective.ne hxy) (f.injective.ne hij), core_off' hxy hij] at h
     exact h
-  obtain ⟨ε, hε, hA, hC⟩ := eps_exists hp hp' f g hkey
+  obtain ⟨ε, hε, hA, hC⟩ := eps_exists hs hp hp' f g hkey
   refine ⟨hσ, hτn, f, g, ε, E.rs none, hε, E.rs_sign none, hfg, ?_, hrsc, hrs1, hA, hC⟩
   intro i x
   rw [hτ' i x, hf'f i, hg'g x]
