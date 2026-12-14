@@ -5,7 +5,7 @@ import TwinHad.Columns
 
 namespace TwinHad
 
-open Finset
+open Finset Matrix
 
 /-- A double sum of a product of a function of `k` and a function of `z` factors. -/
 theorem d1 {ι κ : Type*} [Fintype ι] [Fintype κ] (f : ι → ℤ) (u : κ → ℤ) :
