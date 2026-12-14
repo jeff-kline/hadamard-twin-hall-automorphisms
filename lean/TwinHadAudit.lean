@@ -16,3 +16,9 @@ import TwinHad
 #print axioms TwinHad.paley19_twinFactor
 #print axioms TwinHad.instance_s18
 #print axioms TwinHad.recognition
+#print axioms TwinHad.rook_product_form_aux
+#print axioms TwinHad.rect_value_aux
+#print axioms TwinHad.rowProdSum_decomp
+#print axioms TwinHad.IsTwinFactor.four_row
+#print axioms TwinHad.IsTwinFactor.abs_sum_compl_gram
+#print axioms TwinHad.paley17_symm

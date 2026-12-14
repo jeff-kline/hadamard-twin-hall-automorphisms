@@ -1,4 +1,5 @@
 import TwinHad.Defs
+import TwinHad.Pair
 
 /-! Pinned statements 1-10 (R-01: all bodies `sorry`). -/
 
@@ -13,7 +14,21 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-- Pinned 1. Matrix form of the twin-factor relation `M Mᵀ = m I - J`. -/
 theorem IsTwinFactor.mul_transpose {M : Matrix ι ι ℤ} (h : IsTwinFactor M) :
     M * Mᵀ = (Fintype.card ι : ℤ) • (1 : Matrix ι ι ℤ) - Matrix.of (fun _ _ => (1 : ℤ)) := by
-  sorry
+  ext i j
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.sub_apply, Matrix.smul_apply,
+    Matrix.one_apply, Matrix.of_apply, smul_eq_mul]
+  by_cases hij : i = j
+  · subst hij
+    have hsq : ∀ k, M i k * M i k = 1 - if k = i then 1 else 0 := by
+      intro k
+      by_cases hk : k = i
+      · subst hk; simp [h.diag]
+      · rcases h.offdiag i k (Ne.symm hk) with h1 | h1 <;> simp [h1, hk]
+    simp only [hsq]
+    rw [Finset.sum_sub_distrib]
+    simp
+  · rw [h.gram i j hij]
+    simp [hij]
 
 end Factor
 
@@ -31,13 +46,34 @@ theorem twinH_hadamard {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
 /-- Pinned 3. Changing both signs leaves `H(A, C)` unchanged (no hypotheses). -/
 theorem twinH_neg_neg (A : Matrix I I ℤ) (C : Matrix X X ℤ) :
     twinH (-A) (-C) = twinH A C := by
-  sorry
+  ext a b
+  rcases a with _ | p <;> rcases b with _ | q
+  · rfl
+  · rfl
+  · rfl
+  · show core (-A) (-C) p q = core A C p q
+    simp only [core, Matrix.of_apply, Matrix.neg_apply, neg_mul_neg]
 
 /-- Pinned 4. Transposing replaces `A` by `-A` (equivalently `C` by `-C`). -/
 theorem twinH_transpose {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
     (hs : 4 ≤ s) (hp : IsTwinPair s A C) :
     (twinH A C)ᵀ = twinH (-A) C := by
-  sorry
+  ext a b
+  rcases a with _ | p <;> rcases b with _ | q
+  · rfl
+  · rfl
+  · rfl
+  · change core A C q p = core (-A) C p q
+    simp only [core, Matrix.of_apply, Matrix.neg_apply]
+    by_cases h1 : q.2 = p.2
+    · rw [if_pos h1, if_pos h1.symm]
+    · have h1' : ¬ p.2 = q.2 := fun h => h1 h.symm
+      by_cases h2 : q.1 = p.1
+      · rw [if_neg h1, if_neg h1', if_pos h2, if_pos h2.symm]
+      · have h2' : ¬ p.1 = q.1 := fun h => h2 h.symm
+        rw [if_neg h1, if_neg h1', if_neg h2, if_neg h2']
+        have key := hp.flip p.1 q.1 p.2 q.2
+        linarith
 
 /-- Pinned 5a (converse of Theorem 1, entrywise form). A triple `(f, g, ε)` preserves the entries
 of the twin Hadamard matrix under `Equiv.optionCongr (Equiv.prodCongr f g)`. -/
@@ -46,7 +82,13 @@ theorem recognition_converse (f : I ≃ I') (g : X ≃ X') (ε : ℤ) (hε : ε 
     (hA : ∀ i j, A' (f i) (f j) = ε * A i j) (hC : ∀ x y, C' (g x) (g y) = ε * C x y) :
     ∀ a b, twinH A' C' ((Equiv.optionCongr (Equiv.prodCongr f g)) a)
         ((Equiv.optionCongr (Equiv.prodCongr f g)) b) = twinH A C a b := by
-  sorry
+  intro a b
+  rcases a with _ | ⟨i, x⟩ <;> rcases b with _ | ⟨j, y⟩
+  · simp [twinH]
+  · simp [twinH]
+  · simp [twinH]
+  · by_cases h1 : x = y <;> by_cases h2 : i = j <;> rcases hε with rfl | rfl <;>
+      simp [twinH, core, h1, h2, hA, hC]
 
 /-- Pinned 5b. The signed equivalence given by a triple (all signs `1`). -/
 def tripleEquiv (f : I ≃ I') (g : X ≃ X') (ε : ℤ) (hε : ε = 1 ∨ ε = -1)
@@ -76,7 +118,15 @@ def SignedEquiv.symm {H : Matrix α α ℤ} {H' : Matrix β β ℤ} (E : SignedE
   cs := fun b => E.cs (E.τ.symm b)
   rs_sign := fun b => E.rs_sign _
   cs_sign := fun b => E.cs_sign _
-  eq := by sorry
+  eq := by
+    intro a b
+    have h := E.eq (E.σ.symm a) (E.τ.symm b)
+    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at h
+    have hr := E.rs_sign (E.σ.symm a)
+    have hc := E.cs_sign (E.τ.symm b)
+    show H (E.σ.symm a) (E.τ.symm b) = E.rs (E.σ.symm a) * E.cs (E.τ.symm b) * H' a b
+    rw [h]
+    rcases hr with hr | hr <;> rcases hc with hc | hc <;> rw [hr, hc] <;> ring
 
 variable [Fintype α] [Fintype β]
 
@@ -84,7 +134,21 @@ variable [Fintype α] [Fintype β]
 theorem rowProdSum_equiv {H : Matrix α α ℤ} {H' : Matrix β β ℤ} (E : SignedEquiv H H')
     (R : Finset α) (hR : R.card = 4) :
     rowProdSum H' (R.map E.σ.toEmbedding) = (∏ a ∈ R, E.rs a) * rowProdSum H R := by
-  sorry
+  have h1 : rowProdSum H' (R.map E.σ.toEmbedding) = ∑ b, ∏ a ∈ R, H' (E.σ a) (E.τ b) := by
+    unfold rowProdSum
+    rw [← Equiv.sum_comp E.τ]
+    refine Finset.sum_congr rfl (fun b _ => ?_)
+    exact Finset.prod_map R E.σ.toEmbedding (fun a' => H' a' (E.τ b))
+  rw [h1]
+  unfold rowProdSum
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  have e1 : ∏ a ∈ R, H' (E.σ a) (E.τ b) = ∏ a ∈ R, (E.rs a * E.cs b * H a b) :=
+    Finset.prod_congr rfl (fun a _ => E.eq a b)
+  have hcs : E.cs b ^ 4 = 1 := by
+    rcases E.cs_sign b with h | h <;> norm_num [h]
+  rw [e1, Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_const, hR, hcs]
+  ring
 
 end Equiv
 

@@ -1,5 +1,11 @@
 import TwinHad.Prelude
 import TwinHad.Defs
+import TwinHad.Pair
+import TwinHad.Factor
+import TwinHad.Columns
+import TwinHad.Rook
+import TwinHad.RectAux
 import TwinHad.Statements
 import TwinHad.Instance
+import TwinHad.InstanceProbe
 import TwinHad.Theorems
