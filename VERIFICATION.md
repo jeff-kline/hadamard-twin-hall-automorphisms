@@ -17,10 +17,12 @@ Run `make paper` to rebuild [the PDF](paper/main.pdf) with pdfLaTeX (packages ge
 
 The release manifest gives SHA-256 digests of the tracked files. Run `shasum -a 256 -c MANIFEST.sha256` in an extracted candidate to verify them. [Manifest](MANIFEST.sha256)
 
+**Lean.** Below order 196 ($s\le12$) Theorem 1 rests on the computations above; from order 196 on ($s\ge14$) it is proved, and the directory `lean/` formalizes that proof. It builds with `lake build TwinHad` (Lean v4.36.0, Mathlib v4.36.0, revision `fc4f59e`); `make lean` runs the build and `lake env lean TwinHadAudit.lean`, which prints the axioms of each principal declaration. The workflow `.github/workflows/lean.yml` runs the same steps on GitHub and fails on any `sorry`, `admit`, `native_decide` or `axiom` declaration, or on any axiom other than `propext`, `Classical.choice` and `Quot.sound`. The expected report is in `evidence/lean.txt` (36 declarations). Run 49200386098 of the `lean` branch (commit `23fed10`), whose Lean files differ from `lean/` only in the package version, printed this report and found no placeholders. A run on the default branch remains to be recorded. [Lean README](lean/README.md) · [Statement review](audit/lean-fidelity.md)
+
 ## Candidate replay
 
 The December 12–13 candidate checks of the earlier draft used GNU Make 3.81, Python 3.9.6 and pynauty 2.8.8.1, and pdfTeX 1.40.22 (TeX Live 2021). `make verify` took about 5 s and `make verify-graphs` about 23 s on one core; the three graph transcripts produced in the drafting workspace were reproduced byte for byte. Two builds of the PDF were byte-identical. [Audit ledger](audit/LEDGER.md)
 
 On December 13 the restructured candidate, with the twin recognition theorem as Theorem 1, passed `make verify`, `make verify-graphs`, `make verify-inputs` (74 s) and `make verify-784` in the working tree with the same tools. A replay from a clean extraction (`git archive`) of commit 4530d30 built the PDF on the first run, byte-identical to the reading copy below, and all four targets printed MATCH.
 
-The reading copy `paper/main.pdf` has SHA-256 `6a1963a54edf51aab303a5c06aef87dec5f18c7e95cd66a09d6154e7d33875a5`.
+The reading copy `paper/main.pdf` has SHA-256 `1e1502236f5373645118aed73e7c798ea02852d42d7e478580fae42cc65bea84`.

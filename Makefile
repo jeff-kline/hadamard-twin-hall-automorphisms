@@ -1,4 +1,4 @@
-.PHONY: verify verify-graphs verify-inputs verify-784 paper
+.PHONY: verify verify-graphs verify-inputs verify-784 paper lean
 PYTHON ?= python3
 PDFLATEX ?= pdflatex
 export SOURCE_DATE_EPOCH = 1797163200
@@ -55,3 +55,7 @@ paper:
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	$(PDFLATEX) -halt-on-error -interaction=batchmode -output-directory=build paper/main.tex
 	cp build/main.pdf paper/main.pdf
+
+# Lean formalization (needs elan); the workflow .github/workflows/lean.yml runs the same build.
+lean:
+	cd lean && lake exe cache get && lake build TwinHad && lake env lean TwinHadAudit.lean

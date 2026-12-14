@@ -7,7 +7,7 @@
 \hypersetup{pdftitle={Twin Hadamard matrices determine their factors},pdfauthor={Jeffery Kline}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Twin Hadamard matrices determine their factors}
-\fancyhead[R]{\small\color{ink}Version 0.1.0}
+\fancyhead[R]{\small\color{ink}Version 1.0.0}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \newtheorem{theorem}{Theorem}
@@ -27,13 +27,13 @@
 
 \title{\vspace{-2.15em}\bfseries Twin Hadamard matrices determine their factors}
 \author{Jeffery Kline}
-\date{December 13, 2026\\[3pt]\small Version 0.1.0}
+\date{December 13, 2026\\[3pt]\small Version 1.0.0}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \maketitle
 \begin{abstract}
-\'O Cath\'ain and Stafford conjectured the full automorphism group of the twin prime power Hadamard matrices. We prove it as a consequence of a more general theorem. The formula behind these matrices, due to Stanton and Sprott, combines any conference graph with any doubly regular tournament whose orders differ by two; Davis, Polhill, Smith and Swartz used it with Cayley inputs. Except at order $16$, the resulting matrix, which we call a twin Hadamard matrix, determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows and does not depend on the classification of finite simple groups. For example, the published catalogues give $14\,814$ inequivalent twin Hadamard matrices of order $784$.
+\'O Cath\'ain and Stafford conjectured the full automorphism group of the twin prime power Hadamard matrices. We prove it as a consequence of a more general theorem. The formula behind these matrices, due to Stanton and Sprott, combines any conference graph with any doubly regular tournament whose orders differ by two; Davis, Polhill, Smith and Swartz used it with Cayley inputs. Except at order $16$, the resulting matrix, which we call a twin Hadamard matrix, determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows and does not depend on the classification of finite simple groups. Below order $196$ the theorem is verified by computer; from order $196$ on it is proved, and the proof is formalized in Lean~4. For example, the published catalogues give $14\,814$ inequivalent twin Hadamard matrices of order $784$.
 
 For the Paley inputs from twin prime powers $q$ and $q+2$, this proves the conjectured formula for $q>3$ and determines the full automorphism groups of the designs. We also determine both groups for Hall's sextic residue difference sets on $p>31$ points. Together these answer Problems~39 and~41 of \'O Cath\'ain. We determine when a twin prime power design can also be developed from a difference set in a nonabelian group.
 
@@ -106,7 +106,7 @@ Let $s\ge6$ be even, and let $(A,C)$ and $(A',C')$ be twin pairs of orders $s-1$
 Conversely, every such triple $(f,g,\epsilon)$ gives a signed equivalence.
 \end{theorem}
 
-Thus $H(A,C)$ and $H(A',C')$ are signed equivalent exactly when $(A',C')$ is isomorphic to $(A,C)$ or to $(-A,-C)$. The triples with $A'=A$ and $C'=C$ form a group, and $\mathcal A(H(A,C))$ is its direct product with $\langle(-I,-I)\rangle$. Section~\ref{sec:exceptions} explains why order $16$ is excluded.
+Thus $H(A,C)$ and $H(A',C')$ are signed equivalent exactly when $(A',C')$ is isomorphic to $(A,C)$ or to $(-A,-C)$. The triples with $A'=A$ and $C'=C$ form a group, and $\mathcal A(H(A,C))$ is its direct product with $\langle(-I,-I)\rangle$. Section~\ref{sec:exceptions} explains why order $16$ is excluded. Theorem~\ref{recog} is verified by computer for $s\le12$, that is, below order $196$ (Section~\ref{sec:small}), and proved for $s\ge14$; Section~\ref{sec:lean} describes a Lean formalization of the proof for $s\ge14$.
 
 \sub{Twin prime powers}
 Let $q=p^a$ and $r=q+2=\ell^b$ be odd prime powers, with $p,\ell$ prime. Write $\chi_q,\chi_r$ for the quadratic characters of the two fields, extended by zero. The twin prime power difference set~\cite{ss,ocs} consists of one axis and all pairs of nonzero elements of equal character. Thus
@@ -154,7 +154,7 @@ where $U$ acts by multiplication. The full signed group satisfies
 \]
 \end{theorem}
 
-\section{Twin Hadamard matrices determine their factors}
+\section{Twin Hadamard matrices determine their factors}\label{twinsec2}
 The converse in Theorem~\ref{recog} follows from the entry rule. The first two cases depend only on equality of indices. In the third, $A'_{f(i)f(j)}C'_{g(x)g(y)}=\epsilon^2A_{ij}C_{xy}$. For the main assertion we use an invariant of four rows.
 
 \subsection{An invariant of four rows}
@@ -225,7 +225,7 @@ Theorem~\ref{recog} turns a classification of the inputs into a classification o
 \]
 The classical twin prime power matrix for $(27,29)$ is one of them. This count concerns the twin construction at one order. It says nothing about other Hadamard matrices of order $784$.
 
-\section{Twin prime powers}
+\section{Twin prime powers}\label{sec:twinpp}
 \begin{lemma}\label{paley}
 Label the points of the twin prime power design by $(i,x)\in\F_q\times\F_r$ and the blocks by the same pairs. Its bordered matrix is $H(A,C)$, where $A_{ij}=\chi_q(i-j)$ and $C_{xy}=\chi_r(x-y)$.
 \end{lemma}
@@ -555,10 +555,17 @@ p=223&224&8\,251&16\,502\\
 
 The nonexceptional twin group orders agree with the table of \'O Cath\'ain and Stafford~\cite{ocs}. Crnkovi\'c~\cite{cr43} found automorphism groups of orders $301$ and $903$ for the two designs on $43$ points admitting a Frobenius group of order $301$. The Hall design gives the first value. For $(27,29)$ and $(29,31)$, Theorem~\ref{twin} gives design group orders $855\,036$ and $377\,580$, respectively, in agreement with~\cite[Section~5]{crtw}.
 
+\section{Lean formalization}\label{sec:lean}
+Theorem~\ref{recog} is verified by computer for $s\le12$, below order $196$, and proved for $s\ge14$. The directory \texttt{lean/} of the release repository contains a formal proof of the case $s\ge14$ in Lean~4 with Mathlib~\cite{lean4,mathlib}. Its statement takes no hypotheses beyond those of the theorem. The two factors are integer matrices on finite index sets of sizes $s-1$ and $s+1$ that satisfy the definition of a twin factor, and a signed equivalence is a pair of bijections, on rows and on columns, with a sign for each row and each column. The conclusion fixes the border row and column, gives one sign for every row and column, and gives the same map $(i,x)\mapsto(f(i),g(x))$ on rows and on columns, with one $\epsilon$ for both factors. The formal statements also cover the converse in Theorem~\ref{recog}, the equivalence criterion stated after it, the identities $H(A,C)H(A,C)\tr=s^2I$ and $H(-A,-C)=H(A,C)$ and the formula for $H(A,C)\tr$, the invariance of $|S|$, the value $s^2-4s$ on rectangles, the two exclusion statements of Section~\ref{sec:exclude}, and the fact that a bijection of the product grid that preserves sharing a coordinate, with sides of different sizes, is a product of two bijections. The Paley inputs on $17$ and $19$ points satisfy the hypotheses at $s=18$. The cases $s\le12$ of Section~\ref{sec:small}, which are verified by computer, the description of $\mathcal A(H(A,C))$ as a direct product, Section~\ref{sec:784} and Sections~\ref{sec:twinpp}--\ref{sec:exceptions} are not formalized.
+
+The formal proof follows Section~\ref{twinsec2}, with one difference. For $s=14$ and four distinct indices on both sides, it does not analyse the case of equality. It uses instead that the absolute row sums of a tournament on four vertices total at most $10$. Applied to the skew factor of order $15$ on the four chosen indices, this lowers the bound by two, below the threshold. Each formal theorem depends only on Lean's standard axioms.
+
 \section*{Role of AI}
 
-AI assisted the derivations, the computer verification, the literature
-search and the exposition under the author's direction. Process-separated
+AI assisted the derivations, the computer verification, the formalization,
+the literature search and the exposition under the author's direction. The
+Lean kernel checks the formal proofs; process-separated AI reviews compared
+the formal statements with this paper. Process-separated
 AI reviews checked the proofs and certificates; they are not independent
 expert peer review, and no independent human expert has examined the
 proofs. The release repository records the sources, the reviews and their
@@ -589,6 +596,8 @@ dispositions.
 \bibitem{dbl} P. \'O Cath\'ain, \href{https://doi.org/10.1016/j.jcta.2012.02.011}{Difference sets and doubly transitive actions on Hadamard matrices}, J. Combin. Theory Ser. A 119 (2012), 1235--1249. \href{https://doras.dcu.ie/29113/1/NonaffineHadamard.pdf}{DCU copy with the numbering used here}.
 \bibitem{baumert} P. \'O Cath\'ain, \href{https://doi.org/10.37236/2277}{Inequivalence of difference sets: On a remark of Baumert}, Electron. J. Combin. 20 (2013), no.~1, P38.
 \bibitem{ocs} P. \'O Cath\'ain and R. M. Stafford, \href{https://doi.org/10.1007/s12095-010-0030-2}{On twin prime power Hadamard matrices}, Cryptogr. Commun. 2 (2010), 261--269. \href{https://maths.nuigalway.ie/~padraig/Docs/OCathainStafford.pdf}{Author manuscript with the numbering used here}.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean~4 theorem prover and programming language}, CADE-28, Lecture Notes in Comput. Sci. \textbf{12699} (2021), 625--635.
+\bibitem{mathlib} The mathlib Community, \href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library}, CPP 2020, 367--381.
 \bibitem{palfy} P. P. P\'alfy, \href{https://doi.org/10.1016/S0195-6698(87)80018-5}{Isomorphism problem for relational structures with a cyclic automorphism}, European J. Combin. 8 (1987), 35--43.
 \bibitem{ss} R. G. Stanton and D. A. Sprott, \href{https://doi.org/10.4153/CJM-1958-008-5}{A family of difference sets}, Canad. J. Math. 10 (1958), 73--77.
 \bibitem{transfer} E. Swartz, J. A. Davis, J. Polhill and K. W. Smith, \href{https://arxiv.org/abs/2407.18385}{Combinatorial transfer: a new method for constructing infinite families of nonabelian difference sets, partial difference sets, and relative difference sets}, arXiv:2407.18385.

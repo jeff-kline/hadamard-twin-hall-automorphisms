@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Lean build for the formalization in lean/.
-# Runs on pushes to the lean branch that touch lean/ (and on manual dispatch); a newer push cancels a
+# Runs on pushes to main that touch lean/ (and on manual dispatch); a newer push cancels a
 # superseded run; no GitHub cache of .lake; 30-minute timeout.
 name: lean
 on:
   push:
-    branches: [lean]
+    branches: [main]
     paths:
       - 'lean/**'
       - '.github/workflows/lean.yml'
