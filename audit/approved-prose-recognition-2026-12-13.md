@@ -17,3 +17,7 @@ For the Paley inputs from twin prime powers $q$ and $q+2$, this proves the conje
 
 For Hadamard difference sets in a group of prime order $p$, the bordered matrices are signed equivalent exactly when a scaling and a translation carry one set to the other, so $p-1$ scalings decide equivalence. Finally, the Singer, Paley, twin and Hall families have no coincidences among their designs or matrices beyond those among their difference sets, answering \'O Cath\'ain's closing question.
 ```
+
+## Version 1.0.1 (14 December 2026)
+
+The author approved the v1.0.1 Lean scope corrections (Section 9, README bullet and Lean paragraph, Lean README, VERIFICATION, CORRECTIONS entry, status line) on 2026-12-14 ("approved"). The abstract is unchanged from version 1.0.0.

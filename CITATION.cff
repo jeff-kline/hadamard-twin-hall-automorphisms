@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
 title: "Twin Hadamard matrices determine their factors"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/jeff-kline/hadamard-twin-hall-automorphisms"
 authors:
   - family-names: Kline

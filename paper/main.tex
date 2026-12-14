@@ -7,7 +7,7 @@
 \hypersetup{pdftitle={Twin Hadamard matrices determine their factors},pdfauthor={Jeffery Kline}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Twin Hadamard matrices determine their factors}
-\fancyhead[R]{\small\color{ink}Version 1.0.0}
+\fancyhead[R]{\small\color{ink}Version 1.0.1}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.3pt}
 \newtheorem{theorem}{Theorem}
@@ -27,7 +27,7 @@
 
 \title{\vspace{-2.15em}\bfseries Twin Hadamard matrices determine their factors}
 \author{Jeffery Kline}
-\date{December 13, 2026\\[3pt]\small Version 1.0.0}
+\date{December 14, 2026\\[3pt]\small Version 1.0.1}
 \begin{document}
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
 \setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
@@ -157,7 +157,7 @@ where $U$ acts by multiplication. The full signed group satisfies
 \section{Twin Hadamard matrices determine their factors}\label{twinsec2}
 The converse in Theorem~\ref{recog} follows from the entry rule. The first two cases depend only on equality of indices. In the third, $A'_{f(i)f(j)}C'_{g(x)g(y)}=\epsilon^2A_{ij}C_{xy}$. For the main assertion we use an invariant of four rows.
 
-\subsection{An invariant of four rows}
+\subsection{An invariant of four rows}\label{sec:invariant}
 For four distinct rows of a Hadamard matrix, let $S$ be the sum over all columns of the product of their four entries. Changing the sign of a column leaves $S$ unchanged, and changing the sign of a row changes the sign of $S$. Thus $|S|$ is preserved by signed equivalence. Call a quadruple of rows of $H(A,C)$ \emph{marked} if $|S|=s^2-4s$.
 
 \sub{Every rectangle is marked}
@@ -206,7 +206,7 @@ where $41=4\cdot3+4\cdot3+16+1$ accounts for the strips, corners and border. The
 \]
 This is below the threshold for $s>14$. At $s=14$ equality would require $d=e=0$, since the other three vertices give smaller values, and it would make every bound in the estimate tight, including those for the strips. Each triple of the four rows of the skew factor would then have absolute product sum three over unused columns. With constant fourfold product, that sum is in absolute value the sum of the complementary row there. Equivalently, every row in the principal four-by-four submatrix of the skew factor would have all three off-diagonal entries equal. A tournament on four vertices cannot have every vertex a source or a sink. This proves the claim.
 
-\subsection{Recovering the factors}
+\subsection{Recovering the factors}\label{sec:recover}
 Let $s\ge14$ and fix a signed equivalence from $H(A,C)$ to $H(A',C')$. The border row is the unique row in no marked quadruple, so the equivalence maps it to the border row. Join two finite rows if at least two marked quadruples contain them. A pair differing in both coordinates lies in exactly one rectangle and on no common line. A pair agreeing in one coordinate lies in at least $q-1$ rectangles. Thus two rows are joined exactly when they share a coordinate. The maximal cliques of this graph are the lines, and their sizes $q$ and $r$ distinguish the two directions. The row permutation therefore has the form $(i,x)\mapsto(f(i),g(x))$. The same argument applied to the rows of $H(A,C)\tr$, which is the twin Hadamard matrix of $(-A,C)$ or of $(A,-C)$, gives the border column and a column permutation $(j,y)\mapsto(f'(j),g'(y))$.
 
 Both borders are positive, so every row sign equals the sign of the border column and every column sign equals the sign of the border row. After removing the common sign the equivalence is a pair of permutations. In row $(i,x)$ the sum over the columns $(j,y)$ with $j$ fixed is $2-r$ for $j=i$ and $1$ otherwise, by the zero row sums of $C$. With $y$ fixed the sum is $q$ for $y=x$ and $-1$ otherwise. These sums are preserved, so $f'=f$ and $g'=g$. For $i\ne j$ and $x\ne y$ the entry rule now gives
@@ -556,9 +556,9 @@ p=223&224&8\,251&16\,502\\
 The nonexceptional twin group orders agree with the table of \'O Cath\'ain and Stafford~\cite{ocs}. Crnkovi\'c~\cite{cr43} found automorphism groups of orders $301$ and $903$ for the two designs on $43$ points admitting a Frobenius group of order $301$. The Hall design gives the first value. For $(27,29)$ and $(29,31)$, Theorem~\ref{twin} gives design group orders $855\,036$ and $377\,580$, respectively, in agreement with~\cite[Section~5]{crtw}.
 
 \section{Lean formalization}\label{sec:lean}
-Theorem~\ref{recog} is verified by computer for $s\le12$, below order $196$, and proved for $s\ge14$. The directory \texttt{lean/} of the release repository contains a formal proof of the case $s\ge14$ in Lean~4 with Mathlib~\cite{lean4,mathlib}. Its statement takes no hypotheses beyond those of the theorem. The two factors are integer matrices on finite index sets of sizes $s-1$ and $s+1$ that satisfy the definition of a twin factor, and a signed equivalence is a pair of bijections, on rows and on columns, with a sign for each row and each column. The conclusion fixes the border row and column, gives one sign for every row and column, and gives the same map $(i,x)\mapsto(f(i),g(x))$ on rows and on columns, with one $\epsilon$ for both factors. The formal statements also cover the converse in Theorem~\ref{recog}, the equivalence criterion stated after it, the identities $H(A,C)H(A,C)\tr=s^2I$ and $H(-A,-C)=H(A,C)$ and the formula for $H(A,C)\tr$, the invariance of $|S|$, the value $s^2-4s$ on rectangles, the two exclusion statements of Section~\ref{sec:exclude}, and the fact that a bijection of the product grid that preserves sharing a coordinate, with sides of different sizes, is a product of two bijections. The Paley inputs on $17$ and $19$ points satisfy the hypotheses at $s=18$. The cases $s\le12$ of Section~\ref{sec:small}, which are verified by computer, the description of $\mathcal A(H(A,C))$ as a direct product, Section~\ref{sec:784} and Sections~\ref{sec:twinpp}--\ref{sec:exceptions} are not formalized.
+Theorem~\ref{recog} is verified by computer for $s\le12$, below order $196$, and proved for $s\ge14$. The directory \texttt{lean/} of the release repository contains a formal proof of the case $s\ge14$ in Lean~4 with Mathlib~\cite{lean4,mathlib}. Its statement takes no hypotheses beyond those of the theorem. The two factors are integer matrices on finite index sets of sizes $s-1$ and $s+1$ that satisfy the definition of a twin factor, and a signed equivalence is a pair of bijections, on rows and on columns, with a sign for each row and each column. The conclusion fixes the border row and column, gives one sign for every row and column, and gives the same map $(i,x)\mapsto(f(i),g(x))$ on rows and on columns, with one $\epsilon$ for both factors. The formal statements also cover the converse in Theorem~\ref{recog}, the equivalence criterion stated after it for $s\ge14$, the identities $H(A,C)H(A,C)\tr=s^2I$ and $H(-A,-C)=H(A,C)$ and the formula for $H(A,C)\tr$, the invariance of $|S|$, the value $s^2-4s$ on rectangles, the two exclusion statements of Section~\ref{sec:exclude}, and the fact that a bijection between two product grids with the same side sizes, whose smaller side has at least two elements and fewer than the larger, is a product of two bijections if it maps points that share a coordinate to points that share a coordinate. The Paley inputs on $17$ and $19$ points satisfy the hypotheses at $s=18$. The cases $s\le12$ of Section~\ref{sec:small}, which are verified by computer, the description of $\mathcal A(H(A,C))$ as a direct product, Section~\ref{sec:784} and Sections~\ref{sec:twinpp}--\ref{sec:exceptions} are not formalized.
 
-The formal proof follows Section~\ref{twinsec2}, with one difference. For $s=14$ and four distinct indices on both sides, it does not analyse the case of equality. It uses instead that the absolute row sums of a tournament on four vertices total at most $10$. Applied to the skew factor of order $15$ on the four chosen indices, this lowers the bound by two, below the threshold. Each formal theorem depends only on Lean's standard axioms.
+The formal proof follows Sections~\ref{sec:invariant}--\ref{sec:recover}, with one difference. For $s=14$ and four distinct indices on both sides, it does not analyse the case of equality. It uses instead that the absolute row sums of a tournament on four vertices total at most $10$. Applied to the skew factor of order $15$ on the four chosen indices, this lowers the bound by two, below the threshold. Each of the 36 audited declarations, including every principal theorem, depends only on Lean's standard axioms.
 
 \section*{Role of AI}
 
