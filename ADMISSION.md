@@ -2,7 +2,7 @@
 
 Current verdict: NOT YET ADMITTED
 
-December 13, 2026. This is the local candidate for version 1.0.0 of *Twin Hadamard matrices determine their factors*. On December 13 the author asked to incorporate the twin recognition theorem and to restructure the paper around it; it is now Theorem 1, and the earlier twin theorem follows from it. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
+December 13, 2026. This is the release candidate for version 1.0.0 of *Twin Hadamard matrices determine their factors*. On December 13 the author asked to incorporate the twin recognition theorem and to restructure the paper around it; it is now Theorem 1, and the earlier twin theorem follows from it. Jeffery Kline's [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) governs the release decision. Independent human expert review remains outstanding.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |

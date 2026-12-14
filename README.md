@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Local release candidate for version 1.0.0. Public release and permanent archival citation are pending. [Release record](ADMISSION.md)
+**Status.** Release candidate for version 1.0.0. The tagged release and permanent archival citation are pending. [Release record](ADMISSION.md)
 
 Ó Catháin and Stafford conjectured the full automorphism group of the twin prime power Hadamard matrices. We prove it as a consequence of a more general theorem. The formula behind these matrices, due to Stanton and Sprott, combines any conference graph with any doubly regular tournament whose orders differ by two; Davis, Polhill, Smith and Swartz used it with Cayley inputs. Except at order 16, the resulting matrix, which we call a twin Hadamard matrix, determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows and does not depend on the classification of finite simple groups. Below order 196 the theorem is verified by computer; from order 196 on it is proved, and the proof is formalized in Lean 4. For example, the published catalogues give 14814 inequivalent twin Hadamard matrices of order 784.
 
