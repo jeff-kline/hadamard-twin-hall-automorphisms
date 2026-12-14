@@ -1,6 +1,6 @@
 # Approved title and abstract, restructured paper, 13 December 2026
 
-Approved by the author on 2026-12-13 ("approved"; one sentence on nonabelian developments revised and approved the same day; the first sentence revised the same day to attribute the construction to Stanton–Sprott and Davis–Polhill–Smith–Swartz, approved), after the title "Twin Hadamard matrices determine their factors" was accepted. The README introduction is the same text. This supersedes [the earlier approved text](approved-prose-2026-12-13.md).
+Approved by the author on 2026-12-13 ("approved"; one sentence on nonabelian developments revised and approved the same day; the first sentence revised the same day to attribute the construction to Stanton–Sprott and Davis–Polhill–Smith–Swartz, approved; the coined term "twin Hadamard matrix" flagged and the classification remark moved to the twin groups sentence, approved the same day), after the title "Twin Hadamard matrices determine their factors" was accepted. The README introduction is the same text. This supersedes [the earlier approved text](approved-prose-2026-12-13.md).
 
 ## Title
 
@@ -9,9 +9,9 @@ Twin Hadamard matrices determine their factors
 ## Abstract (paper source)
 
 ```latex
-The formula behind Stanton and Sprott's twin prime power Hadamard matrices combines any conference graph with any doubly regular tournament whose orders differ by two; Davis, Polhill, Smith and Swartz used it with Cayley inputs. We show that, except at order $16$, the resulting twin Hadamard matrix determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows and does not depend on the classification of finite simple groups. At order $784$ the published catalogues give $14\,814$ inequivalent twin Hadamard matrices.
+The formula behind Stanton and Sprott's twin prime power Hadamard matrices combines any conference graph with any doubly regular tournament whose orders differ by two; Davis, Polhill, Smith and Swartz used it with Cayley inputs. We show that, except at order $16$, the resulting matrix, which we call a twin Hadamard matrix, determines both inputs: every signed equivalence between two such matrices comes from isomorphisms of the inputs, possibly complementing the graph and reversing the tournament together. The proof uses sums of products of four rows. At order $784$ the published catalogues give $14\,814$ inequivalent twin Hadamard matrices.
 
-For twin prime powers $q$ and $q+2$ with $q>3$, this determines the full automorphism groups of the twin prime power Hadamard matrices and designs, proving a conjecture of \'O Cath\'ain and Stafford. We also determine both groups for Hall's sextic residue difference sets on $p>31$ points. Together these answer Problems~39 and~41 of \'O Cath\'ain. We determine when a twin prime power design can also be developed from a difference set in a nonabelian group.
+For twin prime powers $q$ and $q+2$ with $q>3$, this determines the full automorphism groups of the twin prime power Hadamard matrices and designs, without the classification of finite simple groups, proving a conjecture of \'O Cath\'ain and Stafford. We also determine both groups for Hall's sextic residue difference sets on $p>31$ points. Together these answer Problems~39 and~41 of \'O Cath\'ain. We determine when a twin prime power design can also be developed from a difference set in a nonabelian group.
 
 For Hadamard difference sets in a group of prime order $p$, the bordered matrices are signed equivalent exactly when a scaling and a translation carry one set to the other, so $p-1$ scalings decide equivalence. Finally, the Singer, Paley, twin and Hall families have no coincidences among their designs or matrices beyond those among their difference sets, answering \'O Cath\'ain's closing question.
 ```
