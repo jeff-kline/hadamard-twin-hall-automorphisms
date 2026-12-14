@@ -98,19 +98,23 @@ theorem abs_FC_le (hC : IsTwinFactor C) (Rf : Finset (I × X)) :
   exact abs_sum_compl_le_card (fun z => ∏ a ∈ Rf, C a.2 z)
     (fun z => abs_prod_le_one' Rf (fun a => C a.2 z) (fun a => hC.abs_le_one _ _)) _
 
+theorem abs_sumprod_snd (hC : IsTwinFactor C) (T : Finset (I × X)) (W : Finset X) :
+    |∑ z ∈ Wᶜ, ∏ a ∈ T, C a.2 z| ≤ (Fintype.card X : ℤ) - W.card :=
+  abs_sum_compl_le_card (fun z => ∏ a ∈ T, C a.2 z)
+    (fun z => abs_prod_le_one' T (fun a => C a.2 z) (fun a => hC.abs_le_one _ _)) W
+
+theorem abs_sumprod_fst (hA : IsTwinFactor A) (T : Finset (I × X)) (W : Finset I) :
+    |∑ k ∈ Wᶜ, ∏ a ∈ T, A a.1 k| ≤ (Fintype.card I : ℤ) - W.card :=
+  abs_sum_compl_le_card (fun k => ∏ a ∈ T, A a.1 k)
+    (fun k => abs_prod_le_one' T (fun a => A a.1 k) (fun a => hA.abs_le_one _ _)) W
+
 theorem abs_SF_le (hC : IsTwinFactor C) (Rf : Finset (I × X)) (k : I) :
-    |SF C Rf k| ≤ (Fintype.card X : ℤ) - (Rf.image Prod.snd).card := by
-  unfold SF
-  exact abs_sum_compl_le_card (fun z => ∏ a ∈ Rf.filter (fun a => ¬ a.1 = k), C a.2 z)
-    (fun z => abs_prod_le_one' (Rf.filter (fun a => ¬ a.1 = k)) (fun a => C a.2 z)
-      (fun a => hC.abs_le_one _ _)) (Rf.image Prod.snd)
+    |SF C Rf k| ≤ (Fintype.card X : ℤ) - (Rf.image Prod.snd).card :=
+  abs_sumprod_snd hC _ _
 
 theorem abs_SS_le (hA : IsTwinFactor A) (Rf : Finset (I × X)) (z : X) :
-    |SS A Rf z| ≤ (Fintype.card I : ℤ) - (Rf.image Prod.fst).card := by
-  unfold SS
-  exact abs_sum_compl_le_card (fun k => ∏ a ∈ Rf.filter (fun a => ¬ a.2 = z), A a.1 k)
-    (fun k => abs_prod_le_one' (Rf.filter (fun a => ¬ a.2 = z)) (fun a => A a.1 k)
-      (fun a => hA.abs_le_one _ _)) (Rf.image Prod.fst)
+    |SS A Rf z| ≤ (Fintype.card I : ℤ) - (Rf.image Prod.fst).card :=
+  abs_sumprod_fst hA _ _
 
 theorem abs_Sfst_le (hA : IsTwinFactor A) (Rf : Finset (I × X)) :
     |Sfst A C Rf| ≤ ∑ k ∈ Rf.image Prod.fst, |SF C Rf k| := by
