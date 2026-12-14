@@ -1,5 +1,8 @@
 import TwinHad.Defs
 import TwinHad.Pair
+import TwinHad.Hadamard
+import TwinHad.RectAux
+import TwinHad.Rook
 
 /-! Pinned statements 1-10 (R-01: all bodies `sorry`). -/
 
@@ -40,8 +43,8 @@ variable {I X I' X' : Type*} [Fintype I] [DecidableEq I] [Fintype X] [DecidableE
 /-- Pinned 2. `H(A, C)` is a Hadamard matrix of order `s²`. -/
 theorem twinH_hadamard {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
     (hs : 4 ≤ s) (hp : IsTwinPair s A C) :
-    twinH A C * (twinH A C)ᵀ = ((s : ℤ) ^ 2) • (1 : Matrix (Option (I × X)) (Option (I × X)) ℤ) := by
-  sorry
+    twinH A C * (twinH A C)ᵀ = ((s : ℤ) ^ 2) • (1 : Matrix (Option (I × X)) (Option (I × X)) ℤ) :=
+  twinH_hadamard_aux hs hp
 
 /-- Pinned 3. Changing both signs leaves `H(A, C)` unchanged (no hypotheses). -/
 theorem twinH_neg_neg (A : Matrix I I ℤ) (C : Matrix X X ℤ) :
@@ -161,8 +164,8 @@ theorem rect_value {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
     (hs : 4 ≤ s) (hp : IsTwinPair s A C) {i j : I} {x y : X} (hij : i ≠ j) (hxy : x ≠ y) :
     rowProdSum (twinH A C)
         ({some (i, x), some (i, y), some (j, x), some (j, y)} : Finset (Option (I × X))) =
-      (s : ℤ) ^ 2 - 4 * s := by
-  sorry
+      (s : ℤ) ^ 2 - 4 * s :=
+  rect_value_aux hs hp hij hxy
 
 /-- Pinned 8. For `s ≥ 14` no quadruple containing the border row is marked. -/
 theorem border_not_marked {s : ℕ} {A : Matrix I I ℤ} {C : Matrix X X ℤ}
@@ -195,8 +198,8 @@ theorem rook_product_form (σ : I × X ≃ I' × X')
     (hI : Fintype.card I = Fintype.card I') (hX : Fintype.card X = Fintype.card X')
     (h2 : 2 ≤ Fintype.card I) (hlt : Fintype.card I < Fintype.card X)
     (hadj : ∀ p p' : I × X, rookAdj p p' → rookAdj (σ p) (σ p')) :
-    ∃ (f : I ≃ I') (g : X ≃ X'), ∀ p, σ p = (f p.1, g p.2) := by
-  sorry
+    ∃ (f : I ≃ I') (g : X ≃ X'), ∀ p, σ p = (f p.1, g p.2) :=
+  rook_product_form_aux σ hI hX h2 hlt hadj
 
 end Rook
 
